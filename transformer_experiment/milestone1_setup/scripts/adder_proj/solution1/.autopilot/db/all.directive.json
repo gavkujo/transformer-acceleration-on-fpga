@@ -1,0 +1,23 @@
+[
+  {
+    "functionLabel": "",
+    "functionName": "adder",
+    "id": 0,
+    "ifcond": "",
+    "insert_position": "",
+    "label": "",
+    "pragma": {
+      "name": "TOP",
+      "option": [
+        {
+          "name": "name",
+          "value": "adder"
+        }
+      ]
+    },
+    "slx": false,
+    "sourceFile": "/home/mlda/Desktop/Garv/transformer_experiment/milestone1_setup/scripts/build_adder.tcl",
+    "sourceLine": 46,
+    "success": true
+  }
+]

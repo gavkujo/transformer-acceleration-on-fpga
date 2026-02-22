@@ -1,0 +1,33 @@
+<xilinx:hls_fe_msgs>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/mlda/Desktop/Garv/transformer_experiment/milestone2_matmul/approach_b_specialized/baseline_16x16/scripts/build_matmul.tcl:49:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="directive" ARG_PragmaFunction="matmul" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=matmul" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../hls/src/matmul.cpp:33:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="matmul" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=A offset=slave bundle=gmem0" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../hls/src/matmul.cpp:34:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="matmul" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=B offset=slave bundle=gmem1" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../hls/src/matmul.cpp:35:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="matmul" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=C offset=slave bundle=gmem2" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../hls/src/matmul.cpp:36:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="matmul" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=A bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../hls/src/matmul.cpp:37:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="matmul" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=B bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../hls/src/matmul.cpp:38:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="matmul" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=C bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../hls/src/matmul.cpp:39:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="matmul" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=return bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="../hls/src/matmul.cpp:52:23" msg_body="Loop 'dot_loop' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="dot_loop"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="../hls/src/matmul.cpp:31:0" msg_body="Unrolling loop 'dot_loop' (../hls/src/matmul.cpp:52:23) in function 'matmul' completely with a factor of 16">
+        <args Factor="16" LoopLoc="../hls/src/matmul.cpp:52:23" LoopName="dot_loop"/>
+    </msg>
+</xilinx:hls_fe_msgs>
+

@@ -1,0 +1,20 @@
+{
+    "0": {
+        "name": "matmul",
+        "file": "matmul.cpp",
+        "fileloc": "31",
+        "instructions": "275",
+        "total_instructions": "275",
+        "calls": "",
+        "basicblocks": "7",
+        "loads": {
+            "L": "4"
+        },
+        "stores": {
+            "L": "8"
+        },
+        "loops": {
+            "L": "1"
+        }
+    }
+}

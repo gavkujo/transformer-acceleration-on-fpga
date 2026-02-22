@@ -1,0 +1,23 @@
+[
+  {
+    "functionLabel": "",
+    "functionName": "matmul",
+    "id": 0,
+    "ifcond": "",
+    "insert_position": "",
+    "label": "",
+    "pragma": {
+      "name": "TOP",
+      "option": [
+        {
+          "name": "name",
+          "value": "matmul"
+        }
+      ]
+    },
+    "slx": false,
+    "sourceFile": "/home/mlda/Desktop/Garv/transformer_experiment/milestone2_matmul/approach_b_specialized/baseline_16x16/scripts/build_matmul.tcl",
+    "sourceLine": 49,
+    "success": true
+  }
+]

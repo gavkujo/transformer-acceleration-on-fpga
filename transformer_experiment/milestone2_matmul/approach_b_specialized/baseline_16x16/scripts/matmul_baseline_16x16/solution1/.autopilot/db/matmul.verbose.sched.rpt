@@ -1,0 +1,809 @@
+
+
+================================================================
+== Vitis HLS Report for 'matmul'
+================================================================
+* Date:           Sat Feb 21 23:36:30 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        matmul_baseline_16x16
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynquplus
+* Target device:  xck26-sfvc784-2LV-c
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+------+------+------------------------------------------------+
+    |  Latency (cycles) |   Latency (absolute)  |   Interval  |                    Pipeline                    |
+    |   min   |   max   |    min    |    max    |  min |  max |                      Type                      |
+    +---------+---------+-----------+-----------+------+------+------------------------------------------------+
+    |     4116|     4116|  41.160 us|  41.160 us|  4096|  4096|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+-----------+-----------+------+------+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                     |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name      |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- row_loop_col_loop  |     4114|     4114|        35|         16|          1|   256|       yes|
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 1
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 16, depth = 35
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 35
+* Pipeline : 1
+  Pipeline-0 : II = 16, D = 35, States = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 7 
+7 --> 8 
+8 --> 9 
+9 --> 10 
+10 --> 11 
+11 --> 12 
+12 --> 13 
+13 --> 14 
+14 --> 15 
+15 --> 16 
+16 --> 17 
+17 --> 18 
+18 --> 19 
+19 --> 20 
+20 --> 21 
+21 --> 22 
+22 --> 23 
+23 --> 24 
+24 --> 25 
+25 --> 26 
+26 --> 27 
+27 --> 28 
+28 --> 29 
+29 --> 30 
+30 --> 31 
+31 --> 32 
+32 --> 33 
+33 --> 34 
+34 --> 35 
+35 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 2.08>
+ST_1 : Operation 38 [1/1] (0.00ns)   --->   "%indvar_flatten2 = alloca i32 1"   --->   Operation 38 'alloca' 'indvar_flatten2' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 39 [1/1] (0.00ns)   --->   "%i3 = alloca i32 1"   --->   Operation 39 'alloca' 'i3' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 40 [1/1] (0.00ns)   --->   "%j4 = alloca i32 1"   --->   Operation 40 'alloca' 'j4' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 41 [1/1] (0.00ns)   --->   "%add_ln436 = alloca i32 1"   --->   Operation 41 'alloca' 'add_ln436' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 42 [1/1] (0.00ns)   --->   "%spectopmodule_ln31 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_12" [../hls/src/matmul.cpp:31]   --->   Operation 42 'spectopmodule' 'spectopmodule_ln31' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 43 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i8 %gmem0, void @empty_5, i32 0, i32 0, void @empty, i32 0, i32 0, void @empty_0, void @empty_1, void @empty, i32 16, i32 16, i32 16, i32 16, void @empty, void @empty, i32 4294967295, i32 0, i32 0"   --->   Operation 43 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 44 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i8 %gmem0"   --->   Operation 44 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 45 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i8 %gmem1, void @empty_5, i32 0, i32 0, void @empty, i32 0, i32 0, void @empty_2, void @empty_1, void @empty, i32 16, i32 16, i32 16, i32 16, void @empty, void @empty, i32 4294967295, i32 0, i32 0"   --->   Operation 45 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 46 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i8 %gmem1"   --->   Operation 46 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 47 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %gmem2, void @empty_5, i32 0, i32 0, void @empty, i32 0, i32 0, void @empty_3, void @empty_1, void @empty, i32 16, i32 16, i32 16, i32 16, void @empty, void @empty, i32 4294967295, i32 0, i32 0"   --->   Operation 47 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 48 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i32 %gmem2"   --->   Operation 48 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 49 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %A, void @empty_4, i32 4294967295, i32 4294967295, void @empty_11, i32 0, i32 0, void @empty_13, void @empty_6, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty_7, i32 4294967295, i32 0, i32 0"   --->   Operation 49 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 50 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %A, void @empty_8, i32 4294967295, i32 4294967295, void @empty, i32 0, i32 0, void @empty, void @empty, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty_7, i32 4294967295, i32 0, i32 0"   --->   Operation 50 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 51 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %B, void @empty_4, i32 4294967295, i32 4294967295, void @empty_11, i32 0, i32 0, void @empty_13, void @empty_9, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty_7, i32 4294967295, i32 0, i32 0"   --->   Operation 51 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 52 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %B, void @empty_8, i32 4294967295, i32 4294967295, void @empty, i32 0, i32 0, void @empty, void @empty, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty_7, i32 4294967295, i32 0, i32 0"   --->   Operation 52 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 53 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %C, void @empty_4, i32 4294967295, i32 4294967295, void @empty_11, i32 0, i32 0, void @empty_13, void @empty_10, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty_7, i32 4294967295, i32 0, i32 0"   --->   Operation 53 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 54 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %C, void @empty_8, i32 4294967295, i32 4294967295, void @empty, i32 0, i32 0, void @empty, void @empty, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty_7, i32 4294967295, i32 0, i32 0"   --->   Operation 54 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 55 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_4, i32 0, i32 0, void @empty, i32 0, i32 0, void @empty_13, void @empty, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty, i32 4294967295, i32 0, i32 0"   --->   Operation 55 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 56 [1/1] (1.00ns)   --->   "%C_read = read i64 @_ssdm_op_Read.s_axilite.i64, i64 %C" [../hls/src/matmul.cpp:31]   --->   Operation 56 'read' 'C_read' <Predicate = true> <Delay = 1.00> <CoreInst = "s_axilite">   --->   Core 120 's_axilite' <Latency = 0> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write'>
+ST_1 : Operation 57 [1/1] (1.00ns)   --->   "%B_read = read i64 @_ssdm_op_Read.s_axilite.i64, i64 %B" [../hls/src/matmul.cpp:31]   --->   Operation 57 'read' 'B_read' <Predicate = true> <Delay = 1.00> <CoreInst = "s_axilite">   --->   Core 120 's_axilite' <Latency = 0> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write'>
+ST_1 : Operation 58 [1/1] (1.00ns)   --->   "%A_read = read i64 @_ssdm_op_Read.s_axilite.i64, i64 %A" [../hls/src/matmul.cpp:31]   --->   Operation 58 'read' 'A_read' <Predicate = true> <Delay = 1.00> <CoreInst = "s_axilite">   --->   Core 120 's_axilite' <Latency = 0> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write'>
+ST_1 : Operation 59 [1/1] (0.42ns)   --->   "%store_ln0 = store i5 1, i5 %add_ln436"   --->   Operation 59 'store' 'store_ln0' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 60 [1/1] (0.42ns)   --->   "%store_ln0 = store i5 0, i5 %j4"   --->   Operation 60 'store' 'store_ln0' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 61 [1/1] (0.42ns)   --->   "%store_ln0 = store i5 0, i5 %i3"   --->   Operation 61 'store' 'store_ln0' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 62 [1/1] (0.42ns)   --->   "%store_ln0 = store i8 0, i8 %indvar_flatten2"   --->   Operation 62 'store' 'store_ln0' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 63 [1/1] (0.42ns)   --->   "%br_ln0 = br void %new.header"   --->   Operation 63 'br' 'br_ln0' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 64 [1/1] (0.00ns)   --->   "%first_iter_0 = phi i1 1, void %entry, i1 0, void %new.latch.for.inc23"   --->   Operation 64 'phi' 'first_iter_0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 65 [1/1] (0.00ns)   --->   "%icmp_ln465 = phi i1 0, void %entry, i1 %icmp_ln46, void %new.latch.for.inc23" [../hls/src/matmul.cpp:46]   --->   Operation 65 'phi' 'icmp_ln465' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 66 [1/1] (0.00ns)   --->   "%br_ln0 = br i1 %first_iter_0, void %for.inc23, void %for.first.iter.for.inc23"   --->   Operation 66 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 67 [1/1] (0.00ns)   --->   "%i3_load = load i5 %i3" [../hls/src/matmul.cpp:43]   --->   Operation 67 'load' 'i3_load' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 68 [1/1] (0.00ns)   --->   "%j4_load = load i5 %j4" [../hls/src/matmul.cpp:43]   --->   Operation 68 'load' 'j4_load' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 69 [1/1] (0.00ns)   --->   "%add_ln436_load = load i5 %add_ln436" [../hls/src/matmul.cpp:43]   --->   Operation 69 'load' 'add_ln436_load' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 70 [1/1] (0.41ns)   --->   "%select_ln43 = select i1 %icmp_ln465, i5 0, i5 %j4_load" [../hls/src/matmul.cpp:43]   --->   Operation 70 'select' 'select_ln43' <Predicate = true> <Delay = 0.41> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.41> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_1 : Operation 71 [1/1] (0.41ns)   --->   "%i = select i1 %icmp_ln465, i5 %add_ln436_load, i5 %i3_load" [../hls/src/matmul.cpp:43]   --->   Operation 71 'select' 'i' <Predicate = true> <Delay = 0.41> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.41> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_1 : Operation 72 [1/1] (0.00ns)   --->   "%empty_18 = trunc i5 %i" [../hls/src/matmul.cpp:43]   --->   Operation 72 'trunc' 'empty_18' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 73 [1/1] (0.00ns)   --->   "%tmp_1 = bitconcatenate i8 @_ssdm_op_BitConcatenate.i8.i4.i4, i4 %empty_18, i4 0" [../hls/src/matmul.cpp:43]   --->   Operation 73 'bitconcatenate' 'tmp_1' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 74 [1/1] (0.00ns)   --->   "%p_cast = zext i8 %tmp_1" [../hls/src/matmul.cpp:43]   --->   Operation 74 'zext' 'p_cast' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 75 [1/1] (1.08ns)   --->   "%empty_19 = add i64 %p_cast, i64 %A_read" [../hls/src/matmul.cpp:43]   --->   Operation 75 'add' 'empty_19' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 76 [1/1] (0.00ns)   --->   "%gmem0_addr = getelementptr i8 %gmem0, i64 %empty_19" [../hls/src/matmul.cpp:43]   --->   Operation 76 'getelementptr' 'gmem0_addr' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 77 [1/1] (0.00ns)   --->   "%zext_ln46 = zext i5 %select_ln43" [../hls/src/matmul.cpp:46]   --->   Operation 77 'zext' 'zext_ln46' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 78 [1/1] (1.08ns)   --->   "%add_ln55 = add i64 %zext_ln46, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 78 'add' 'add_ln55' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 79 [1/1] (0.00ns)   --->   "%gmem1_addr = getelementptr i8 %gmem1, i64 %add_ln55" [../hls/src/matmul.cpp:55]   --->   Operation 79 'getelementptr' 'gmem1_addr' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 80 [1/1] (0.00ns)   --->   "%bit_sel = bitselect i1 @_ssdm_op_BitSelect.i1.i5.i5, i5 %select_ln43, i5 4" [../hls/src/matmul.cpp:55]   --->   Operation 80 'bitselect' 'bit_sel' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 81 [1/1] (0.00ns)   --->   "%trunc_ln55 = trunc i5 %select_ln43" [../hls/src/matmul.cpp:55]   --->   Operation 81 'trunc' 'trunc_ln55' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 82 [1/1] (0.78ns)   --->   "%add_ln43 = add i5 %i, i5 1" [../hls/src/matmul.cpp:43]   --->   Operation 82 'add' 'add_ln43' <Predicate = true> <Delay = 0.78> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.78> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 83 [1/1] (0.42ns)   --->   "%store_ln43 = store i5 %add_ln43, i5 %add_ln436" [../hls/src/matmul.cpp:43]   --->   Operation 83 'store' 'store_ln43' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 84 [1/1] (0.42ns)   --->   "%store_ln43 = store i5 %i, i5 %i3" [../hls/src/matmul.cpp:43]   --->   Operation 84 'store' 'store_ln43' <Predicate = true> <Delay = 0.42>
+
+State 2 <SV = 1> <Delay = 7.30>
+ST_2 : Operation 85 [8/8] (7.30ns)   --->   "%empty_20 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 16" [../hls/src/matmul.cpp:52]   --->   Operation 85 'readreq' 'empty_20' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_2 : Operation 86 [8/8] (7.30ns)   --->   "%gmem1_load_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 86 'readreq' 'gmem1_load_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_2 : Operation 87 [1/1] (0.28ns)   --->   "%xor_ln55 = xor i1 %bit_sel, i1 1" [../hls/src/matmul.cpp:55]   --->   Operation 87 'xor' 'xor_ln55' <Predicate = true> <Delay = 0.28> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.28> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 88 [1/1] (0.00ns)   --->   "%xor_ln = bitconcatenate i5 @_ssdm_op_BitConcatenate.i5.i1.i4, i1 %xor_ln55, i4 %trunc_ln55" [../hls/src/matmul.cpp:55]   --->   Operation 88 'bitconcatenate' 'xor_ln' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 89 [1/1] (0.00ns)   --->   "%zext_ln55 = zext i5 %xor_ln" [../hls/src/matmul.cpp:55]   --->   Operation 89 'zext' 'zext_ln55' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 90 [1/1] (1.08ns)   --->   "%add_ln55_1 = add i64 %zext_ln55, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 90 'add' 'add_ln55_1' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 91 [1/1] (0.00ns)   --->   "%gmem1_addr_1 = getelementptr i8 %gmem1, i64 %add_ln55_1" [../hls/src/matmul.cpp:55]   --->   Operation 91 'getelementptr' 'gmem1_addr_1' <Predicate = true> <Delay = 0.00>
+
+State 3 <SV = 2> <Delay = 7.30>
+ST_3 : Operation 92 [7/8] (7.30ns)   --->   "%empty_20 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 16" [../hls/src/matmul.cpp:52]   --->   Operation 92 'readreq' 'empty_20' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_3 : Operation 93 [7/8] (7.30ns)   --->   "%gmem1_load_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 93 'readreq' 'gmem1_load_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_3 : Operation 94 [8/8] (7.30ns)   --->   "%gmem1_load_1_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_1, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 94 'readreq' 'gmem1_load_1_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_3 : Operation 95 [1/1] (0.00ns)   --->   "%zext_ln55_1_cast = bitconcatenate i6 @_ssdm_op_BitConcatenate.i6.i1.i5, i1 1, i5 %select_ln43" [../hls/src/matmul.cpp:55]   --->   Operation 95 'bitconcatenate' 'zext_ln55_1_cast' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 96 [1/1] (0.00ns)   --->   "%zext_ln55_1 = zext i6 %zext_ln55_1_cast" [../hls/src/matmul.cpp:55]   --->   Operation 96 'zext' 'zext_ln55_1' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 97 [1/1] (1.08ns)   --->   "%add_ln55_2 = add i64 %zext_ln55_1, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 97 'add' 'add_ln55_2' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 98 [1/1] (0.00ns)   --->   "%gmem1_addr_2 = getelementptr i8 %gmem1, i64 %add_ln55_2" [../hls/src/matmul.cpp:55]   --->   Operation 98 'getelementptr' 'gmem1_addr_2' <Predicate = true> <Delay = 0.00>
+
+State 4 <SV = 3> <Delay = 7.30>
+ST_4 : Operation 99 [6/8] (7.30ns)   --->   "%empty_20 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 16" [../hls/src/matmul.cpp:52]   --->   Operation 99 'readreq' 'empty_20' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_4 : Operation 100 [6/8] (7.30ns)   --->   "%gmem1_load_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 100 'readreq' 'gmem1_load_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_4 : Operation 101 [7/8] (7.30ns)   --->   "%gmem1_load_1_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_1, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 101 'readreq' 'gmem1_load_1_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_4 : Operation 102 [8/8] (7.30ns)   --->   "%gmem1_load_2_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_2, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 102 'readreq' 'gmem1_load_2_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_4 : Operation 103 [1/1] (0.00ns)   --->   "%sext_ln55_7 = sext i5 %xor_ln" [../hls/src/matmul.cpp:55]   --->   Operation 103 'sext' 'sext_ln55_7' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 104 [1/1] (0.00ns)   --->   "%zext_ln55_2 = zext i6 %sext_ln55_7" [../hls/src/matmul.cpp:55]   --->   Operation 104 'zext' 'zext_ln55_2' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 105 [1/1] (1.08ns)   --->   "%add_ln55_3 = add i64 %zext_ln55_2, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 105 'add' 'add_ln55_3' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 106 [1/1] (0.00ns)   --->   "%gmem1_addr_3 = getelementptr i8 %gmem1, i64 %add_ln55_3" [../hls/src/matmul.cpp:55]   --->   Operation 106 'getelementptr' 'gmem1_addr_3' <Predicate = true> <Delay = 0.00>
+
+State 5 <SV = 4> <Delay = 7.30>
+ST_5 : Operation 107 [5/8] (7.30ns)   --->   "%empty_20 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 16" [../hls/src/matmul.cpp:52]   --->   Operation 107 'readreq' 'empty_20' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_5 : Operation 108 [5/8] (7.30ns)   --->   "%gmem1_load_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 108 'readreq' 'gmem1_load_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_5 : Operation 109 [6/8] (7.30ns)   --->   "%gmem1_load_1_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_1, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 109 'readreq' 'gmem1_load_1_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_5 : Operation 110 [7/8] (7.30ns)   --->   "%gmem1_load_2_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_2, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 110 'readreq' 'gmem1_load_2_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_5 : Operation 111 [8/8] (7.30ns)   --->   "%gmem1_load_3_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_3, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 111 'readreq' 'gmem1_load_3_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_5 : Operation 112 [1/1] (0.00ns)   --->   "%zext_ln55_3 = zext i5 %select_ln43" [../hls/src/matmul.cpp:55]   --->   Operation 112 'zext' 'zext_ln55_3' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 113 [1/1] (0.00ns)   --->   "%zext_ln55_3_cast = bitconcatenate i7 @_ssdm_op_BitConcatenate.i7.i1.i6, i1 1, i6 %zext_ln55_3" [../hls/src/matmul.cpp:55]   --->   Operation 113 'bitconcatenate' 'zext_ln55_3_cast' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 114 [1/1] (0.00ns)   --->   "%zext_ln55_5 = zext i7 %zext_ln55_3_cast" [../hls/src/matmul.cpp:55]   --->   Operation 114 'zext' 'zext_ln55_5' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 115 [1/1] (1.08ns)   --->   "%add_ln55_4 = add i64 %zext_ln55_5, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 115 'add' 'add_ln55_4' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 116 [1/1] (0.00ns)   --->   "%gmem1_addr_4 = getelementptr i8 %gmem1, i64 %add_ln55_4" [../hls/src/matmul.cpp:55]   --->   Operation 116 'getelementptr' 'gmem1_addr_4' <Predicate = true> <Delay = 0.00>
+
+State 6 <SV = 5> <Delay = 7.30>
+ST_6 : Operation 117 [1/1] (0.00ns)   --->   "%zext_ln46_2 = zext i5 %select_ln43" [../hls/src/matmul.cpp:46]   --->   Operation 117 'zext' 'zext_ln46_2' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 118 [4/8] (7.30ns)   --->   "%empty_20 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 16" [../hls/src/matmul.cpp:52]   --->   Operation 118 'readreq' 'empty_20' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_6 : Operation 119 [4/8] (7.30ns)   --->   "%gmem1_load_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 119 'readreq' 'gmem1_load_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_6 : Operation 120 [5/8] (7.30ns)   --->   "%gmem1_load_1_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_1, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 120 'readreq' 'gmem1_load_1_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_6 : Operation 121 [6/8] (7.30ns)   --->   "%gmem1_load_2_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_2, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 121 'readreq' 'gmem1_load_2_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_6 : Operation 122 [7/8] (7.30ns)   --->   "%gmem1_load_3_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_3, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 122 'readreq' 'gmem1_load_3_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_6 : Operation 123 [8/8] (7.30ns)   --->   "%gmem1_load_4_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_4, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 123 'readreq' 'gmem1_load_4_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_6 : Operation 124 [1/1] (0.77ns)   --->   "%add_ln55_5 = add i7 %zext_ln46_2, i7 80" [../hls/src/matmul.cpp:55]   --->   Operation 124 'add' 'add_ln55_5' <Predicate = true> <Delay = 0.77> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.77> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 125 [1/1] (0.00ns)   --->   "%zext_ln55_4 = zext i7 %add_ln55_5" [../hls/src/matmul.cpp:55]   --->   Operation 125 'zext' 'zext_ln55_4' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 126 [1/1] (1.08ns)   --->   "%add_ln55_6 = add i64 %zext_ln55_4, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 126 'add' 'add_ln55_6' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 127 [1/1] (0.00ns)   --->   "%gmem1_addr_5 = getelementptr i8 %gmem1, i64 %add_ln55_6" [../hls/src/matmul.cpp:55]   --->   Operation 127 'getelementptr' 'gmem1_addr_5' <Predicate = true> <Delay = 0.00>
+
+State 7 <SV = 6> <Delay = 7.30>
+ST_7 : Operation 128 [3/8] (7.30ns)   --->   "%empty_20 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 16" [../hls/src/matmul.cpp:52]   --->   Operation 128 'readreq' 'empty_20' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_7 : Operation 129 [3/8] (7.30ns)   --->   "%gmem1_load_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 129 'readreq' 'gmem1_load_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_7 : Operation 130 [4/8] (7.30ns)   --->   "%gmem1_load_1_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_1, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 130 'readreq' 'gmem1_load_1_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_7 : Operation 131 [5/8] (7.30ns)   --->   "%gmem1_load_2_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_2, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 131 'readreq' 'gmem1_load_2_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_7 : Operation 132 [6/8] (7.30ns)   --->   "%gmem1_load_3_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_3, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 132 'readreq' 'gmem1_load_3_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_7 : Operation 133 [7/8] (7.30ns)   --->   "%gmem1_load_4_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_4, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 133 'readreq' 'gmem1_load_4_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_7 : Operation 134 [8/8] (7.30ns)   --->   "%gmem1_load_5_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_5, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 134 'readreq' 'gmem1_load_5_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_7 : Operation 135 [1/1] (0.00ns)   --->   "%sext_ln55_14 = sext i6 %zext_ln55_1_cast" [../hls/src/matmul.cpp:55]   --->   Operation 135 'sext' 'sext_ln55_14' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 136 [1/1] (0.00ns)   --->   "%zext_ln55_6 = zext i7 %sext_ln55_14" [../hls/src/matmul.cpp:55]   --->   Operation 136 'zext' 'zext_ln55_6' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 137 [1/1] (1.08ns)   --->   "%add_ln55_7 = add i64 %zext_ln55_6, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 137 'add' 'add_ln55_7' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_7 : Operation 138 [1/1] (0.00ns)   --->   "%gmem1_addr_6 = getelementptr i8 %gmem1, i64 %add_ln55_7" [../hls/src/matmul.cpp:55]   --->   Operation 138 'getelementptr' 'gmem1_addr_6' <Predicate = true> <Delay = 0.00>
+
+State 8 <SV = 7> <Delay = 7.30>
+ST_8 : Operation 139 [1/1] (0.00ns)   --->   "%zext_ln46_1 = zext i5 %select_ln43" [../hls/src/matmul.cpp:46]   --->   Operation 139 'zext' 'zext_ln46_1' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 140 [2/8] (7.30ns)   --->   "%empty_20 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 16" [../hls/src/matmul.cpp:52]   --->   Operation 140 'readreq' 'empty_20' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_8 : Operation 141 [2/8] (7.30ns)   --->   "%gmem1_load_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 141 'readreq' 'gmem1_load_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_8 : Operation 142 [3/8] (7.30ns)   --->   "%gmem1_load_1_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_1, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 142 'readreq' 'gmem1_load_1_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_8 : Operation 143 [4/8] (7.30ns)   --->   "%gmem1_load_2_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_2, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 143 'readreq' 'gmem1_load_2_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_8 : Operation 144 [5/8] (7.30ns)   --->   "%gmem1_load_3_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_3, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 144 'readreq' 'gmem1_load_3_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_8 : Operation 145 [6/8] (7.30ns)   --->   "%gmem1_load_4_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_4, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 145 'readreq' 'gmem1_load_4_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_8 : Operation 146 [7/8] (7.30ns)   --->   "%gmem1_load_5_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_5, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 146 'readreq' 'gmem1_load_5_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_8 : Operation 147 [8/8] (7.30ns)   --->   "%gmem1_load_6_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_6, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 147 'readreq' 'gmem1_load_6_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_8 : Operation 148 [1/1] (0.00ns)   --->   "%sext_ln55_17 = sext i5 %xor_ln" [../hls/src/matmul.cpp:55]   --->   Operation 148 'sext' 'sext_ln55_17' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 149 [1/1] (0.00ns)   --->   "%zext_ln55_7 = zext i7 %sext_ln55_17" [../hls/src/matmul.cpp:55]   --->   Operation 149 'zext' 'zext_ln55_7' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 150 [1/1] (1.08ns)   --->   "%add_ln55_8 = add i64 %zext_ln55_7, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 150 'add' 'add_ln55_8' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 151 [1/1] (0.00ns)   --->   "%gmem1_addr_7 = getelementptr i8 %gmem1, i64 %add_ln55_8" [../hls/src/matmul.cpp:55]   --->   Operation 151 'getelementptr' 'gmem1_addr_7' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 152 [1/1] (0.00ns)   --->   "%zext_ln55_7_cast = bitconcatenate i8 @_ssdm_op_BitConcatenate.i8.i1.i7, i1 1, i7 %zext_ln46_2" [../hls/src/matmul.cpp:55]   --->   Operation 152 'bitconcatenate' 'zext_ln55_7_cast' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 153 [1/1] (0.00ns)   --->   "%zext_ln55_9 = zext i8 %zext_ln55_7_cast" [../hls/src/matmul.cpp:55]   --->   Operation 153 'zext' 'zext_ln55_9' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 154 [1/1] (1.08ns)   --->   "%add_ln55_9 = add i64 %zext_ln55_9, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 154 'add' 'add_ln55_9' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 155 [1/1] (0.00ns)   --->   "%gmem1_addr_8 = getelementptr i8 %gmem1, i64 %add_ln55_9" [../hls/src/matmul.cpp:55]   --->   Operation 155 'getelementptr' 'gmem1_addr_8' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 156 [1/1] (0.76ns)   --->   "%add_ln55_10 = add i8 %zext_ln46_1, i8 144" [../hls/src/matmul.cpp:55]   --->   Operation 156 'add' 'add_ln55_10' <Predicate = true> <Delay = 0.76> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.76> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 157 [1/1] (0.00ns)   --->   "%zext_ln55_8 = zext i8 %add_ln55_10" [../hls/src/matmul.cpp:55]   --->   Operation 157 'zext' 'zext_ln55_8' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 158 [1/1] (1.08ns)   --->   "%add_ln55_11 = add i64 %zext_ln55_8, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 158 'add' 'add_ln55_11' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 159 [1/1] (0.00ns)   --->   "%gmem1_addr_9 = getelementptr i8 %gmem1, i64 %add_ln55_11" [../hls/src/matmul.cpp:55]   --->   Operation 159 'getelementptr' 'gmem1_addr_9' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 160 [1/1] (0.00ns)   --->   "%zext_ln55_9_cast = bitconcatenate i8 @_ssdm_op_BitConcatenate.i8.i3.i5, i3 5, i5 %select_ln43" [../hls/src/matmul.cpp:55]   --->   Operation 160 'bitconcatenate' 'zext_ln55_9_cast' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 161 [1/1] (0.00ns)   --->   "%zext_ln55_11 = zext i8 %zext_ln55_9_cast" [../hls/src/matmul.cpp:55]   --->   Operation 161 'zext' 'zext_ln55_11' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 162 [1/1] (1.08ns)   --->   "%add_ln55_12 = add i64 %zext_ln55_11, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 162 'add' 'add_ln55_12' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 163 [1/1] (0.00ns)   --->   "%gmem1_addr_10 = getelementptr i8 %gmem1, i64 %add_ln55_12" [../hls/src/matmul.cpp:55]   --->   Operation 163 'getelementptr' 'gmem1_addr_10' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 164 [1/1] (0.76ns)   --->   "%add_ln55_13 = add i8 %zext_ln46_1, i8 176" [../hls/src/matmul.cpp:55]   --->   Operation 164 'add' 'add_ln55_13' <Predicate = true> <Delay = 0.76> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.76> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 165 [1/1] (0.00ns)   --->   "%zext_ln55_10 = zext i8 %add_ln55_13" [../hls/src/matmul.cpp:55]   --->   Operation 165 'zext' 'zext_ln55_10' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 166 [1/1] (1.08ns)   --->   "%add_ln55_14 = add i64 %zext_ln55_10, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 166 'add' 'add_ln55_14' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 167 [1/1] (0.00ns)   --->   "%gmem1_addr_11 = getelementptr i8 %gmem1, i64 %add_ln55_14" [../hls/src/matmul.cpp:55]   --->   Operation 167 'getelementptr' 'gmem1_addr_11' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 168 [1/1] (0.00ns)   --->   "%sext_ln55_28 = sext i7 %zext_ln55_3_cast" [../hls/src/matmul.cpp:55]   --->   Operation 168 'sext' 'sext_ln55_28' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 169 [1/1] (0.00ns)   --->   "%zext_ln55_12 = zext i8 %sext_ln55_28" [../hls/src/matmul.cpp:55]   --->   Operation 169 'zext' 'zext_ln55_12' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 170 [1/1] (1.08ns)   --->   "%add_ln55_15 = add i64 %zext_ln55_12, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 170 'add' 'add_ln55_15' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 171 [1/1] (0.00ns)   --->   "%gmem1_addr_12 = getelementptr i8 %gmem1, i64 %add_ln55_15" [../hls/src/matmul.cpp:55]   --->   Operation 171 'getelementptr' 'gmem1_addr_12' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 172 [1/1] (0.00ns)   --->   "%sext_ln55_31 = sext i7 %add_ln55_5" [../hls/src/matmul.cpp:55]   --->   Operation 172 'sext' 'sext_ln55_31' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 173 [1/1] (0.00ns)   --->   "%zext_ln55_13 = zext i8 %sext_ln55_31" [../hls/src/matmul.cpp:55]   --->   Operation 173 'zext' 'zext_ln55_13' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 174 [1/1] (1.08ns)   --->   "%add_ln55_16 = add i64 %zext_ln55_13, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 174 'add' 'add_ln55_16' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 175 [1/1] (0.00ns)   --->   "%gmem1_addr_13 = getelementptr i8 %gmem1, i64 %add_ln55_16" [../hls/src/matmul.cpp:55]   --->   Operation 175 'getelementptr' 'gmem1_addr_13' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 176 [1/1] (0.00ns)   --->   "%sext_ln55_34 = sext i6 %zext_ln55_1_cast" [../hls/src/matmul.cpp:55]   --->   Operation 176 'sext' 'sext_ln55_34' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 177 [1/1] (0.00ns)   --->   "%zext_ln55_14 = zext i8 %sext_ln55_34" [../hls/src/matmul.cpp:55]   --->   Operation 177 'zext' 'zext_ln55_14' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 178 [1/1] (1.08ns)   --->   "%add_ln55_17 = add i64 %zext_ln55_14, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 178 'add' 'add_ln55_17' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 179 [1/1] (0.00ns)   --->   "%gmem1_addr_14 = getelementptr i8 %gmem1, i64 %add_ln55_17" [../hls/src/matmul.cpp:55]   --->   Operation 179 'getelementptr' 'gmem1_addr_14' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 180 [1/1] (0.00ns)   --->   "%sext_ln55_37 = sext i5 %xor_ln" [../hls/src/matmul.cpp:55]   --->   Operation 180 'sext' 'sext_ln55_37' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 181 [1/1] (0.00ns)   --->   "%zext_ln55_15 = zext i8 %sext_ln55_37" [../hls/src/matmul.cpp:55]   --->   Operation 181 'zext' 'zext_ln55_15' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 182 [1/1] (1.08ns)   --->   "%add_ln55_18 = add i64 %zext_ln55_15, i64 %B_read" [../hls/src/matmul.cpp:55]   --->   Operation 182 'add' 'add_ln55_18' <Predicate = true> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 183 [1/1] (0.00ns)   --->   "%gmem1_addr_15 = getelementptr i8 %gmem1, i64 %add_ln55_18" [../hls/src/matmul.cpp:55]   --->   Operation 183 'getelementptr' 'gmem1_addr_15' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 184 [1/1] (0.78ns)   --->   "%j = add i5 %select_ln43, i5 1" [../hls/src/matmul.cpp:46]   --->   Operation 184 'add' 'j' <Predicate = true> <Delay = 0.78> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.78> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 185 [1/1] (0.78ns)   --->   "%icmp_ln46 = icmp_eq  i5 %j, i5 16" [../hls/src/matmul.cpp:46]   --->   Operation 185 'icmp' 'icmp_ln46' <Predicate = true> <Delay = 0.78> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.78> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 186 [1/1] (0.42ns)   --->   "%store_ln46 = store i5 %j, i5 %j4" [../hls/src/matmul.cpp:46]   --->   Operation 186 'store' 'store_ln46' <Predicate = true> <Delay = 0.42>
+
+State 9 <SV = 8> <Delay = 7.30>
+ST_9 : Operation 187 [1/8] (7.30ns)   --->   "%empty_20 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 16" [../hls/src/matmul.cpp:52]   --->   Operation 187 'readreq' 'empty_20' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_9 : Operation 188 [1/8] (7.30ns)   --->   "%gmem1_load_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 188 'readreq' 'gmem1_load_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_9 : Operation 189 [2/8] (7.30ns)   --->   "%gmem1_load_1_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_1, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 189 'readreq' 'gmem1_load_1_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_9 : Operation 190 [3/8] (7.30ns)   --->   "%gmem1_load_2_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_2, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 190 'readreq' 'gmem1_load_2_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_9 : Operation 191 [4/8] (7.30ns)   --->   "%gmem1_load_3_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_3, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 191 'readreq' 'gmem1_load_3_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_9 : Operation 192 [5/8] (7.30ns)   --->   "%gmem1_load_4_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_4, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 192 'readreq' 'gmem1_load_4_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_9 : Operation 193 [6/8] (7.30ns)   --->   "%gmem1_load_5_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_5, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 193 'readreq' 'gmem1_load_5_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_9 : Operation 194 [7/8] (7.30ns)   --->   "%gmem1_load_6_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_6, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 194 'readreq' 'gmem1_load_6_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_9 : Operation 195 [8/8] (7.30ns)   --->   "%gmem1_load_7_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_7, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 195 'readreq' 'gmem1_load_7_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 10 <SV = 9> <Delay = 7.30>
+ST_10 : Operation 196 [1/1] (7.30ns)   --->   "%gmem0_addr_read = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 196 'read' 'gmem0_addr_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_10 : Operation 197 [1/1] (7.30ns)   --->   "%gmem1_addr_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr" [../hls/src/matmul.cpp:55]   --->   Operation 197 'read' 'gmem1_addr_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_10 : Operation 198 [1/8] (7.30ns)   --->   "%gmem1_load_1_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_1, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 198 'readreq' 'gmem1_load_1_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_10 : Operation 199 [2/8] (7.30ns)   --->   "%gmem1_load_2_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_2, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 199 'readreq' 'gmem1_load_2_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_10 : Operation 200 [3/8] (7.30ns)   --->   "%gmem1_load_3_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_3, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 200 'readreq' 'gmem1_load_3_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_10 : Operation 201 [4/8] (7.30ns)   --->   "%gmem1_load_4_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_4, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 201 'readreq' 'gmem1_load_4_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_10 : Operation 202 [5/8] (7.30ns)   --->   "%gmem1_load_5_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_5, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 202 'readreq' 'gmem1_load_5_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_10 : Operation 203 [6/8] (7.30ns)   --->   "%gmem1_load_6_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_6, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 203 'readreq' 'gmem1_load_6_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_10 : Operation 204 [7/8] (7.30ns)   --->   "%gmem1_load_7_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_7, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 204 'readreq' 'gmem1_load_7_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_10 : Operation 205 [8/8] (7.30ns)   --->   "%gmem1_load_8_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_8, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 205 'readreq' 'gmem1_load_8_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 11 <SV = 10> <Delay = 7.30>
+ST_11 : Operation 206 [1/1] (0.00ns)   --->   "%sext_ln55 = sext i8 %gmem0_addr_read" [../hls/src/matmul.cpp:55]   --->   Operation 206 'sext' 'sext_ln55' <Predicate = true> <Delay = 0.00>
+ST_11 : Operation 207 [1/1] (0.00ns)   --->   "%sext_ln55_1 = sext i8 %gmem1_addr_read" [../hls/src/matmul.cpp:55]   --->   Operation 207 'sext' 'sext_ln55_1' <Predicate = true> <Delay = 0.00>
+ST_11 : Operation 208 [1/1] (7.30ns)   --->   "%gmem0_addr_read_1 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 208 'read' 'gmem0_addr_read_1' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 209 [1/1] (7.30ns)   --->   "%gmem1_addr_1_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_1" [../hls/src/matmul.cpp:55]   --->   Operation 209 'read' 'gmem1_addr_1_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 210 [1/8] (7.30ns)   --->   "%gmem1_load_2_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_2, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 210 'readreq' 'gmem1_load_2_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 211 [2/8] (7.30ns)   --->   "%gmem1_load_3_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_3, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 211 'readreq' 'gmem1_load_3_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 212 [3/8] (7.30ns)   --->   "%gmem1_load_4_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_4, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 212 'readreq' 'gmem1_load_4_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 213 [4/8] (7.30ns)   --->   "%gmem1_load_5_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_5, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 213 'readreq' 'gmem1_load_5_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 214 [5/8] (7.30ns)   --->   "%gmem1_load_6_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_6, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 214 'readreq' 'gmem1_load_6_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 215 [6/8] (7.30ns)   --->   "%gmem1_load_7_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_7, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 215 'readreq' 'gmem1_load_7_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 216 [7/8] (7.30ns)   --->   "%gmem1_load_8_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_8, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 216 'readreq' 'gmem1_load_8_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 217 [8/8] (7.30ns)   --->   "%gmem1_load_9_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_9, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 217 'readreq' 'gmem1_load_9_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 218 [3/3] (0.99ns) (grouped into DSP with root node add_ln55_19)   --->   "%mul_ln55_12 = mul i16 %sext_ln55_1, i16 %sext_ln55" [../hls/src/matmul.cpp:55]   --->   Operation 218 'mul' 'mul_ln55_12' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 12 <SV = 11> <Delay = 7.30>
+ST_12 : Operation 219 [1/1] (0.00ns)   --->   "%sext_ln55_2 = sext i8 %gmem0_addr_read_1" [../hls/src/matmul.cpp:55]   --->   Operation 219 'sext' 'sext_ln55_2' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 220 [1/1] (0.00ns)   --->   "%sext_ln55_3 = sext i8 %gmem1_addr_1_read" [../hls/src/matmul.cpp:55]   --->   Operation 220 'sext' 'sext_ln55_3' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 221 [1/1] (7.30ns)   --->   "%gmem0_addr_read_2 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 221 'read' 'gmem0_addr_read_2' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 222 [1/1] (7.30ns)   --->   "%gmem1_addr_2_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_2" [../hls/src/matmul.cpp:55]   --->   Operation 222 'read' 'gmem1_addr_2_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 223 [1/8] (7.30ns)   --->   "%gmem1_load_3_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_3, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 223 'readreq' 'gmem1_load_3_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 224 [2/8] (7.30ns)   --->   "%gmem1_load_4_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_4, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 224 'readreq' 'gmem1_load_4_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 225 [3/8] (7.30ns)   --->   "%gmem1_load_5_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_5, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 225 'readreq' 'gmem1_load_5_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 226 [4/8] (7.30ns)   --->   "%gmem1_load_6_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_6, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 226 'readreq' 'gmem1_load_6_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 227 [5/8] (7.30ns)   --->   "%gmem1_load_7_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_7, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 227 'readreq' 'gmem1_load_7_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 228 [6/8] (7.30ns)   --->   "%gmem1_load_8_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_8, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 228 'readreq' 'gmem1_load_8_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 229 [7/8] (7.30ns)   --->   "%gmem1_load_9_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_9, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 229 'readreq' 'gmem1_load_9_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 230 [8/8] (7.30ns)   --->   "%gmem1_load_10_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_10, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 230 'readreq' 'gmem1_load_10_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 231 [1/1] (1.65ns)   --->   "%mul_ln55_4 = mul i16 %sext_ln55_3, i16 %sext_ln55_2" [../hls/src/matmul.cpp:55]   --->   Operation 231 'mul' 'mul_ln55_4' <Predicate = true> <Delay = 1.65> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.65> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 232 [2/3] (0.99ns) (grouped into DSP with root node add_ln55_19)   --->   "%mul_ln55_12 = mul i16 %sext_ln55_1, i16 %sext_ln55" [../hls/src/matmul.cpp:55]   --->   Operation 232 'mul' 'mul_ln55_12' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 13 <SV = 12> <Delay = 7.30>
+ST_13 : Operation 233 [1/1] (0.00ns)   --->   "%sext_ln55_4 = sext i8 %gmem0_addr_read_2" [../hls/src/matmul.cpp:55]   --->   Operation 233 'sext' 'sext_ln55_4' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 234 [1/1] (0.00ns)   --->   "%sext_ln55_5 = sext i8 %gmem1_addr_2_read" [../hls/src/matmul.cpp:55]   --->   Operation 234 'sext' 'sext_ln55_5' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 235 [1/1] (7.30ns)   --->   "%gmem0_addr_read_3 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 235 'read' 'gmem0_addr_read_3' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 236 [1/1] (7.30ns)   --->   "%gmem1_addr_3_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_3" [../hls/src/matmul.cpp:55]   --->   Operation 236 'read' 'gmem1_addr_3_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 237 [1/8] (7.30ns)   --->   "%gmem1_load_4_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_4, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 237 'readreq' 'gmem1_load_4_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 238 [2/8] (7.30ns)   --->   "%gmem1_load_5_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_5, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 238 'readreq' 'gmem1_load_5_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 239 [3/8] (7.30ns)   --->   "%gmem1_load_6_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_6, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 239 'readreq' 'gmem1_load_6_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 240 [4/8] (7.30ns)   --->   "%gmem1_load_7_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_7, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 240 'readreq' 'gmem1_load_7_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 241 [5/8] (7.30ns)   --->   "%gmem1_load_8_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_8, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 241 'readreq' 'gmem1_load_8_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 242 [6/8] (7.30ns)   --->   "%gmem1_load_9_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_9, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 242 'readreq' 'gmem1_load_9_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 243 [7/8] (7.30ns)   --->   "%gmem1_load_10_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_10, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 243 'readreq' 'gmem1_load_10_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 244 [8/8] (7.30ns)   --->   "%gmem1_load_11_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_11, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 244 'readreq' 'gmem1_load_11_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 245 [1/1] (1.65ns)   --->   "%mul_ln55_3 = mul i16 %sext_ln55_5, i16 %sext_ln55_4" [../hls/src/matmul.cpp:55]   --->   Operation 245 'mul' 'mul_ln55_3' <Predicate = true> <Delay = 1.65> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.65> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_13 : Operation 246 [1/1] (0.00ns)   --->   "%sext_ln55_43 = sext i16 %mul_ln55_4" [../hls/src/matmul.cpp:55]   --->   Operation 246 'sext' 'sext_ln55_43' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 247 [1/3] (0.00ns) (grouped into DSP with root node add_ln55_19)   --->   "%mul_ln55_12 = mul i16 %sext_ln55_1, i16 %sext_ln55" [../hls/src/matmul.cpp:55]   --->   Operation 247 'mul' 'mul_ln55_12' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_13 : Operation 248 [1/1] (0.00ns) (grouped into DSP with root node add_ln55_19)   --->   "%sext_ln55_51 = sext i16 %mul_ln55_12" [../hls/src/matmul.cpp:55]   --->   Operation 248 'sext' 'sext_ln55_51' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 249 [2/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_19 = add i17 %sext_ln55_43, i17 %sext_ln55_51" [../hls/src/matmul.cpp:55]   --->   Operation 249 'add' 'add_ln55_19' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 14 <SV = 13> <Delay = 7.30>
+ST_14 : Operation 250 [1/1] (0.00ns)   --->   "%sext_ln55_6 = sext i8 %gmem0_addr_read_3" [../hls/src/matmul.cpp:55]   --->   Operation 250 'sext' 'sext_ln55_6' <Predicate = true> <Delay = 0.00>
+ST_14 : Operation 251 [1/1] (0.00ns)   --->   "%sext_ln55_8 = sext i8 %gmem1_addr_3_read" [../hls/src/matmul.cpp:55]   --->   Operation 251 'sext' 'sext_ln55_8' <Predicate = true> <Delay = 0.00>
+ST_14 : Operation 252 [1/1] (7.30ns)   --->   "%gmem0_addr_read_4 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 252 'read' 'gmem0_addr_read_4' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 253 [1/1] (7.30ns)   --->   "%gmem1_addr_4_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_4" [../hls/src/matmul.cpp:55]   --->   Operation 253 'read' 'gmem1_addr_4_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 254 [1/8] (7.30ns)   --->   "%gmem1_load_5_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_5, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 254 'readreq' 'gmem1_load_5_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 255 [2/8] (7.30ns)   --->   "%gmem1_load_6_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_6, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 255 'readreq' 'gmem1_load_6_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 256 [3/8] (7.30ns)   --->   "%gmem1_load_7_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_7, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 256 'readreq' 'gmem1_load_7_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 257 [4/8] (7.30ns)   --->   "%gmem1_load_8_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_8, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 257 'readreq' 'gmem1_load_8_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 258 [5/8] (7.30ns)   --->   "%gmem1_load_9_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_9, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 258 'readreq' 'gmem1_load_9_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 259 [6/8] (7.30ns)   --->   "%gmem1_load_10_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_10, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 259 'readreq' 'gmem1_load_10_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 260 [7/8] (7.30ns)   --->   "%gmem1_load_11_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_11, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 260 'readreq' 'gmem1_load_11_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 261 [8/8] (7.30ns)   --->   "%gmem1_load_12_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_12, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 261 'readreq' 'gmem1_load_12_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 262 [3/3] (0.99ns) (grouped into DSP with root node add_ln55_20)   --->   "%mul_ln55_7 = mul i16 %sext_ln55_8, i16 %sext_ln55_6" [../hls/src/matmul.cpp:55]   --->   Operation 262 'mul' 'mul_ln55_7' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_14 : Operation 263 [1/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_19 = add i17 %sext_ln55_43, i17 %sext_ln55_51" [../hls/src/matmul.cpp:55]   --->   Operation 263 'add' 'add_ln55_19' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 15 <SV = 14> <Delay = 7.30>
+ST_15 : Operation 264 [1/1] (0.00ns)   --->   "%sext_ln55_9 = sext i8 %gmem0_addr_read_4" [../hls/src/matmul.cpp:55]   --->   Operation 264 'sext' 'sext_ln55_9' <Predicate = true> <Delay = 0.00>
+ST_15 : Operation 265 [1/1] (0.00ns)   --->   "%sext_ln55_10 = sext i8 %gmem1_addr_4_read" [../hls/src/matmul.cpp:55]   --->   Operation 265 'sext' 'sext_ln55_10' <Predicate = true> <Delay = 0.00>
+ST_15 : Operation 266 [1/1] (7.30ns)   --->   "%gmem0_addr_read_5 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 266 'read' 'gmem0_addr_read_5' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 267 [1/1] (7.30ns)   --->   "%gmem1_addr_5_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_5" [../hls/src/matmul.cpp:55]   --->   Operation 267 'read' 'gmem1_addr_5_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 268 [1/8] (7.30ns)   --->   "%gmem1_load_6_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_6, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 268 'readreq' 'gmem1_load_6_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 269 [2/8] (7.30ns)   --->   "%gmem1_load_7_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_7, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 269 'readreq' 'gmem1_load_7_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 270 [3/8] (7.30ns)   --->   "%gmem1_load_8_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_8, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 270 'readreq' 'gmem1_load_8_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 271 [4/8] (7.30ns)   --->   "%gmem1_load_9_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_9, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 271 'readreq' 'gmem1_load_9_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 272 [5/8] (7.30ns)   --->   "%gmem1_load_10_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_10, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 272 'readreq' 'gmem1_load_10_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 273 [6/8] (7.30ns)   --->   "%gmem1_load_11_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_11, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 273 'readreq' 'gmem1_load_11_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 274 [7/8] (7.30ns)   --->   "%gmem1_load_12_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_12, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 274 'readreq' 'gmem1_load_12_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 275 [8/8] (7.30ns)   --->   "%gmem1_load_13_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_13, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 275 'readreq' 'gmem1_load_13_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 276 [2/3] (0.99ns) (grouped into DSP with root node add_ln55_20)   --->   "%mul_ln55_7 = mul i16 %sext_ln55_8, i16 %sext_ln55_6" [../hls/src/matmul.cpp:55]   --->   Operation 276 'mul' 'mul_ln55_7' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_15 : Operation 277 [1/1] (1.65ns)   --->   "%mul_ln55_9 = mul i16 %sext_ln55_10, i16 %sext_ln55_9" [../hls/src/matmul.cpp:55]   --->   Operation 277 'mul' 'mul_ln55_9' <Predicate = true> <Delay = 1.65> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.65> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 16 <SV = 15> <Delay = 7.30>
+ST_16 : Operation 278 [1/1] (0.00ns)   --->   "%indvar_flatten2_load = load i8 %indvar_flatten2" [../hls/src/matmul.cpp:43]   --->   Operation 278 'load' 'indvar_flatten2_load' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 279 [1/1] (0.00ns)   --->   "%sext_ln55_11 = sext i8 %gmem0_addr_read_5" [../hls/src/matmul.cpp:55]   --->   Operation 279 'sext' 'sext_ln55_11' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 280 [1/1] (0.00ns)   --->   "%sext_ln55_12 = sext i8 %gmem1_addr_5_read" [../hls/src/matmul.cpp:55]   --->   Operation 280 'sext' 'sext_ln55_12' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 281 [1/1] (7.30ns)   --->   "%gmem0_addr_read_6 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 281 'read' 'gmem0_addr_read_6' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 282 [1/1] (7.30ns)   --->   "%gmem1_addr_6_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_6" [../hls/src/matmul.cpp:55]   --->   Operation 282 'read' 'gmem1_addr_6_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 283 [1/8] (7.30ns)   --->   "%gmem1_load_7_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_7, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 283 'readreq' 'gmem1_load_7_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 284 [2/8] (7.30ns)   --->   "%gmem1_load_8_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_8, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 284 'readreq' 'gmem1_load_8_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 285 [3/8] (7.30ns)   --->   "%gmem1_load_9_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_9, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 285 'readreq' 'gmem1_load_9_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 286 [4/8] (7.30ns)   --->   "%gmem1_load_10_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_10, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 286 'readreq' 'gmem1_load_10_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 287 [5/8] (7.30ns)   --->   "%gmem1_load_11_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_11, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 287 'readreq' 'gmem1_load_11_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 288 [6/8] (7.30ns)   --->   "%gmem1_load_12_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_12, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 288 'readreq' 'gmem1_load_12_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 289 [7/8] (7.30ns)   --->   "%gmem1_load_13_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_13, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 289 'readreq' 'gmem1_load_13_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 290 [8/8] (7.30ns)   --->   "%gmem1_load_14_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_14, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 290 'readreq' 'gmem1_load_14_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 291 [1/1] (0.00ns)   --->   "%sext_ln55_42 = sext i16 %mul_ln55_3" [../hls/src/matmul.cpp:55]   --->   Operation 291 'sext' 'sext_ln55_42' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 292 [3/3] (0.99ns) (grouped into DSP with root node add_ln55_22)   --->   "%mul_ln55_5 = mul i16 %sext_ln55_12, i16 %sext_ln55_11" [../hls/src/matmul.cpp:55]   --->   Operation 292 'mul' 'mul_ln55_5' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_16 : Operation 293 [1/3] (0.00ns) (grouped into DSP with root node add_ln55_20)   --->   "%mul_ln55_7 = mul i16 %sext_ln55_8, i16 %sext_ln55_6" [../hls/src/matmul.cpp:55]   --->   Operation 293 'mul' 'mul_ln55_7' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_16 : Operation 294 [1/1] (0.00ns) (grouped into DSP with root node add_ln55_20)   --->   "%sext_ln55_46 = sext i16 %mul_ln55_7" [../hls/src/matmul.cpp:55]   --->   Operation 294 'sext' 'sext_ln55_46' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 295 [2/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_20 = add i17 %sext_ln55_42, i17 %sext_ln55_46" [../hls/src/matmul.cpp:55]   --->   Operation 295 'add' 'add_ln55_20' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_16 : Operation 296 [1/1] (0.76ns)   --->   "%add_ln43_1 = add i8 %indvar_flatten2_load, i8 1" [../hls/src/matmul.cpp:43]   --->   Operation 296 'add' 'add_ln43_1' <Predicate = true> <Delay = 0.76> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.76> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_16 : Operation 297 [1/1] (0.76ns)   --->   "%icmp_ln43 = icmp_eq  i8 %indvar_flatten2_load, i8 255" [../hls/src/matmul.cpp:43]   --->   Operation 297 'icmp' 'icmp_ln43' <Predicate = true> <Delay = 0.76> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.76> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_16 : Operation 298 [1/1] (0.00ns)   --->   "%br_ln43 = br i1 %icmp_ln43, void %new.latch.for.inc23, void %last.iter.for.inc23" [../hls/src/matmul.cpp:43]   --->   Operation 298 'br' 'br_ln43' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 299 [1/1] (0.42ns)   --->   "%store_ln43 = store i8 %add_ln43_1, i8 %indvar_flatten2" [../hls/src/matmul.cpp:43]   --->   Operation 299 'store' 'store_ln43' <Predicate = true> <Delay = 0.42>
+ST_16 : Operation 300 [1/1] (0.00ns)   --->   "%br_ln43 = br i1 %icmp_ln43, void %new.header, void %for.end25" [../hls/src/matmul.cpp:43]   --->   Operation 300 'br' 'br_ln43' <Predicate = true> <Delay = 0.00>
+
+State 17 <SV = 16> <Delay = 7.30>
+ST_17 : Operation 301 [1/1] (0.00ns)   --->   "%sext_ln55_13 = sext i8 %gmem0_addr_read_6" [../hls/src/matmul.cpp:55]   --->   Operation 301 'sext' 'sext_ln55_13' <Predicate = true> <Delay = 0.00>
+ST_17 : Operation 302 [1/1] (0.00ns)   --->   "%sext_ln55_15 = sext i8 %gmem1_addr_6_read" [../hls/src/matmul.cpp:55]   --->   Operation 302 'sext' 'sext_ln55_15' <Predicate = true> <Delay = 0.00>
+ST_17 : Operation 303 [1/1] (7.30ns)   --->   "%gmem0_addr_read_7 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 303 'read' 'gmem0_addr_read_7' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 304 [1/1] (7.30ns)   --->   "%gmem1_addr_7_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_7" [../hls/src/matmul.cpp:55]   --->   Operation 304 'read' 'gmem1_addr_7_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 305 [1/8] (7.30ns)   --->   "%gmem1_load_8_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_8, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 305 'readreq' 'gmem1_load_8_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 306 [2/8] (7.30ns)   --->   "%gmem1_load_9_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_9, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 306 'readreq' 'gmem1_load_9_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 307 [3/8] (7.30ns)   --->   "%gmem1_load_10_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_10, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 307 'readreq' 'gmem1_load_10_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 308 [4/8] (7.30ns)   --->   "%gmem1_load_11_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_11, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 308 'readreq' 'gmem1_load_11_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 309 [5/8] (7.30ns)   --->   "%gmem1_load_12_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_12, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 309 'readreq' 'gmem1_load_12_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 310 [6/8] (7.30ns)   --->   "%gmem1_load_13_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_13, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 310 'readreq' 'gmem1_load_13_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 311 [7/8] (7.30ns)   --->   "%gmem1_load_14_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_14, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 311 'readreq' 'gmem1_load_14_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 312 [8/8] (7.30ns)   --->   "%gmem1_load_15_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_15, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 312 'readreq' 'gmem1_load_15_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 313 [2/3] (0.99ns) (grouped into DSP with root node add_ln55_22)   --->   "%mul_ln55_5 = mul i16 %sext_ln55_12, i16 %sext_ln55_11" [../hls/src/matmul.cpp:55]   --->   Operation 313 'mul' 'mul_ln55_5' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_17 : Operation 314 [1/1] (1.65ns)   --->   "%mul_ln55_11 = mul i16 %sext_ln55_15, i16 %sext_ln55_13" [../hls/src/matmul.cpp:55]   --->   Operation 314 'mul' 'mul_ln55_11' <Predicate = true> <Delay = 1.65> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.65> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 315 [1/1] (0.00ns)   --->   "%sext_ln55_55 = sext i17 %add_ln55_19" [../hls/src/matmul.cpp:55]   --->   Operation 315 'sext' 'sext_ln55_55' <Predicate = true> <Delay = 0.00>
+ST_17 : Operation 316 [1/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_20 = add i17 %sext_ln55_42, i17 %sext_ln55_46" [../hls/src/matmul.cpp:55]   --->   Operation 316 'add' 'add_ln55_20' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_17 : Operation 317 [1/1] (0.00ns)   --->   "%sext_ln55_56 = sext i17 %add_ln55_20" [../hls/src/matmul.cpp:55]   --->   Operation 317 'sext' 'sext_ln55_56' <Predicate = true> <Delay = 0.00>
+ST_17 : Operation 318 [1/1] (0.86ns)   --->   "%add_ln55_21 = add i18 %sext_ln55_56, i18 %sext_ln55_55" [../hls/src/matmul.cpp:55]   --->   Operation 318 'add' 'add_ln55_21' <Predicate = true> <Delay = 0.86> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.86> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+
+State 18 <SV = 17> <Delay = 7.30>
+ST_18 : Operation 319 [1/1] (0.00ns)   --->   "%sext_ln55_16 = sext i8 %gmem0_addr_read_7" [../hls/src/matmul.cpp:55]   --->   Operation 319 'sext' 'sext_ln55_16' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 320 [1/1] (0.00ns)   --->   "%sext_ln55_18 = sext i8 %gmem1_addr_7_read" [../hls/src/matmul.cpp:55]   --->   Operation 320 'sext' 'sext_ln55_18' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 321 [1/1] (7.30ns)   --->   "%gmem0_addr_read_8 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 321 'read' 'gmem0_addr_read_8' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_18 : Operation 322 [1/1] (7.30ns)   --->   "%gmem1_addr_8_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_8" [../hls/src/matmul.cpp:55]   --->   Operation 322 'read' 'gmem1_addr_8_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_18 : Operation 323 [1/8] (7.30ns)   --->   "%gmem1_load_9_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_9, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 323 'readreq' 'gmem1_load_9_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_18 : Operation 324 [2/8] (7.30ns)   --->   "%gmem1_load_10_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_10, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 324 'readreq' 'gmem1_load_10_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_18 : Operation 325 [3/8] (7.30ns)   --->   "%gmem1_load_11_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_11, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 325 'readreq' 'gmem1_load_11_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_18 : Operation 326 [4/8] (7.30ns)   --->   "%gmem1_load_12_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_12, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 326 'readreq' 'gmem1_load_12_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_18 : Operation 327 [5/8] (7.30ns)   --->   "%gmem1_load_13_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_13, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 327 'readreq' 'gmem1_load_13_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_18 : Operation 328 [6/8] (7.30ns)   --->   "%gmem1_load_14_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_14, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 328 'readreq' 'gmem1_load_14_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_18 : Operation 329 [7/8] (7.30ns)   --->   "%gmem1_load_15_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_15, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 329 'readreq' 'gmem1_load_15_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_18 : Operation 330 [3/3] (0.99ns) (grouped into DSP with root node add_ln55_23)   --->   "%mul_ln55 = mul i16 %sext_ln55_18, i16 %sext_ln55_16" [../hls/src/matmul.cpp:55]   --->   Operation 330 'mul' 'mul_ln55' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_18 : Operation 331 [1/3] (0.00ns) (grouped into DSP with root node add_ln55_22)   --->   "%mul_ln55_5 = mul i16 %sext_ln55_12, i16 %sext_ln55_11" [../hls/src/matmul.cpp:55]   --->   Operation 331 'mul' 'mul_ln55_5' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_18 : Operation 332 [1/1] (0.00ns) (grouped into DSP with root node add_ln55_22)   --->   "%sext_ln55_44 = sext i16 %mul_ln55_5" [../hls/src/matmul.cpp:55]   --->   Operation 332 'sext' 'sext_ln55_44' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 333 [1/1] (0.00ns)   --->   "%sext_ln55_48 = sext i16 %mul_ln55_9" [../hls/src/matmul.cpp:55]   --->   Operation 333 'sext' 'sext_ln55_48' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 334 [2/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_22 = add i17 %sext_ln55_48, i17 %sext_ln55_44" [../hls/src/matmul.cpp:55]   --->   Operation 334 'add' 'add_ln55_22' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 19 <SV = 18> <Delay = 7.30>
+ST_19 : Operation 335 [1/1] (0.00ns)   --->   "%sext_ln55_19 = sext i8 %gmem0_addr_read_8" [../hls/src/matmul.cpp:55]   --->   Operation 335 'sext' 'sext_ln55_19' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 336 [1/1] (0.00ns)   --->   "%sext_ln55_20 = sext i8 %gmem1_addr_8_read" [../hls/src/matmul.cpp:55]   --->   Operation 336 'sext' 'sext_ln55_20' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 337 [1/1] (7.30ns)   --->   "%gmem0_addr_read_9 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 337 'read' 'gmem0_addr_read_9' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_19 : Operation 338 [1/1] (7.30ns)   --->   "%gmem1_addr_9_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_9" [../hls/src/matmul.cpp:55]   --->   Operation 338 'read' 'gmem1_addr_9_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_19 : Operation 339 [1/8] (7.30ns)   --->   "%gmem1_load_10_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_10, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 339 'readreq' 'gmem1_load_10_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_19 : Operation 340 [2/8] (7.30ns)   --->   "%gmem1_load_11_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_11, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 340 'readreq' 'gmem1_load_11_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_19 : Operation 341 [3/8] (7.30ns)   --->   "%gmem1_load_12_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_12, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 341 'readreq' 'gmem1_load_12_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_19 : Operation 342 [4/8] (7.30ns)   --->   "%gmem1_load_13_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_13, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 342 'readreq' 'gmem1_load_13_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_19 : Operation 343 [5/8] (7.30ns)   --->   "%gmem1_load_14_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_14, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 343 'readreq' 'gmem1_load_14_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_19 : Operation 344 [6/8] (7.30ns)   --->   "%gmem1_load_15_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_15, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 344 'readreq' 'gmem1_load_15_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_19 : Operation 345 [2/3] (0.99ns) (grouped into DSP with root node add_ln55_23)   --->   "%mul_ln55 = mul i16 %sext_ln55_18, i16 %sext_ln55_16" [../hls/src/matmul.cpp:55]   --->   Operation 345 'mul' 'mul_ln55' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_19 : Operation 346 [1/1] (1.65ns)   --->   "%mul_ln55_2 = mul i16 %sext_ln55_20, i16 %sext_ln55_19" [../hls/src/matmul.cpp:55]   --->   Operation 346 'mul' 'mul_ln55_2' <Predicate = true> <Delay = 1.65> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.65> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_19 : Operation 347 [1/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_22 = add i17 %sext_ln55_48, i17 %sext_ln55_44" [../hls/src/matmul.cpp:55]   --->   Operation 347 'add' 'add_ln55_22' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 20 <SV = 19> <Delay = 7.30>
+ST_20 : Operation 348 [1/1] (0.00ns)   --->   "%sext_ln55_21 = sext i8 %gmem0_addr_read_9" [../hls/src/matmul.cpp:55]   --->   Operation 348 'sext' 'sext_ln55_21' <Predicate = true> <Delay = 0.00>
+ST_20 : Operation 349 [1/1] (0.00ns)   --->   "%sext_ln55_22 = sext i8 %gmem1_addr_9_read" [../hls/src/matmul.cpp:55]   --->   Operation 349 'sext' 'sext_ln55_22' <Predicate = true> <Delay = 0.00>
+ST_20 : Operation 350 [1/1] (7.30ns)   --->   "%gmem0_addr_read_10 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 350 'read' 'gmem0_addr_read_10' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_20 : Operation 351 [1/1] (7.30ns)   --->   "%gmem1_addr_10_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_10" [../hls/src/matmul.cpp:55]   --->   Operation 351 'read' 'gmem1_addr_10_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_20 : Operation 352 [1/8] (7.30ns)   --->   "%gmem1_load_11_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_11, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 352 'readreq' 'gmem1_load_11_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_20 : Operation 353 [2/8] (7.30ns)   --->   "%gmem1_load_12_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_12, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 353 'readreq' 'gmem1_load_12_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_20 : Operation 354 [3/8] (7.30ns)   --->   "%gmem1_load_13_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_13, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 354 'readreq' 'gmem1_load_13_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_20 : Operation 355 [4/8] (7.30ns)   --->   "%gmem1_load_14_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_14, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 355 'readreq' 'gmem1_load_14_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_20 : Operation 356 [5/8] (7.30ns)   --->   "%gmem1_load_15_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_15, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 356 'readreq' 'gmem1_load_15_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_20 : Operation 357 [1/3] (0.00ns) (grouped into DSP with root node add_ln55_23)   --->   "%mul_ln55 = mul i16 %sext_ln55_18, i16 %sext_ln55_16" [../hls/src/matmul.cpp:55]   --->   Operation 357 'mul' 'mul_ln55' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_20 : Operation 358 [1/1] (0.00ns) (grouped into DSP with root node add_ln55_23)   --->   "%sext_ln55_39 = sext i16 %mul_ln55" [../hls/src/matmul.cpp:55]   --->   Operation 358 'sext' 'sext_ln55_39' <Predicate = true> <Delay = 0.00>
+ST_20 : Operation 359 [1/1] (0.00ns)   --->   "%sext_ln55_50 = sext i16 %mul_ln55_11" [../hls/src/matmul.cpp:55]   --->   Operation 359 'sext' 'sext_ln55_50' <Predicate = true> <Delay = 0.00>
+ST_20 : Operation 360 [3/3] (0.99ns) (grouped into DSP with root node add_ln55_26)   --->   "%mul_ln55_14 = mul i16 %sext_ln55_22, i16 %sext_ln55_21" [../hls/src/matmul.cpp:55]   --->   Operation 360 'mul' 'mul_ln55_14' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_20 : Operation 361 [2/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_23 = add i17 %sext_ln55_50, i17 %sext_ln55_39" [../hls/src/matmul.cpp:55]   --->   Operation 361 'add' 'add_ln55_23' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 21 <SV = 20> <Delay = 7.30>
+ST_21 : Operation 362 [1/1] (0.00ns)   --->   "%sext_ln55_23 = sext i8 %gmem0_addr_read_10" [../hls/src/matmul.cpp:55]   --->   Operation 362 'sext' 'sext_ln55_23' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 363 [1/1] (0.00ns)   --->   "%sext_ln55_24 = sext i8 %gmem1_addr_10_read" [../hls/src/matmul.cpp:55]   --->   Operation 363 'sext' 'sext_ln55_24' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 364 [1/1] (7.30ns)   --->   "%gmem0_addr_read_11 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 364 'read' 'gmem0_addr_read_11' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_21 : Operation 365 [1/1] (7.30ns)   --->   "%gmem1_addr_11_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_11" [../hls/src/matmul.cpp:55]   --->   Operation 365 'read' 'gmem1_addr_11_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_21 : Operation 366 [1/8] (7.30ns)   --->   "%gmem1_load_12_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_12, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 366 'readreq' 'gmem1_load_12_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_21 : Operation 367 [2/8] (7.30ns)   --->   "%gmem1_load_13_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_13, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 367 'readreq' 'gmem1_load_13_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_21 : Operation 368 [3/8] (7.30ns)   --->   "%gmem1_load_14_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_14, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 368 'readreq' 'gmem1_load_14_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_21 : Operation 369 [4/8] (7.30ns)   --->   "%gmem1_load_15_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_15, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 369 'readreq' 'gmem1_load_15_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_21 : Operation 370 [1/1] (1.65ns)   --->   "%mul_ln55_8 = mul i16 %sext_ln55_24, i16 %sext_ln55_23" [../hls/src/matmul.cpp:55]   --->   Operation 370 'mul' 'mul_ln55_8' <Predicate = true> <Delay = 1.65> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.65> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_21 : Operation 371 [2/3] (0.99ns) (grouped into DSP with root node add_ln55_26)   --->   "%mul_ln55_14 = mul i16 %sext_ln55_22, i16 %sext_ln55_21" [../hls/src/matmul.cpp:55]   --->   Operation 371 'mul' 'mul_ln55_14' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_21 : Operation 372 [1/1] (0.00ns)   --->   "%sext_ln55_57 = sext i18 %add_ln55_21" [../hls/src/matmul.cpp:55]   --->   Operation 372 'sext' 'sext_ln55_57' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 373 [1/1] (0.00ns)   --->   "%sext_ln55_58 = sext i17 %add_ln55_22" [../hls/src/matmul.cpp:55]   --->   Operation 373 'sext' 'sext_ln55_58' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 374 [1/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_23 = add i17 %sext_ln55_50, i17 %sext_ln55_39" [../hls/src/matmul.cpp:55]   --->   Operation 374 'add' 'add_ln55_23' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_21 : Operation 375 [1/1] (0.00ns)   --->   "%sext_ln55_59 = sext i17 %add_ln55_23" [../hls/src/matmul.cpp:55]   --->   Operation 375 'sext' 'sext_ln55_59' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 376 [1/1] (0.86ns)   --->   "%add_ln55_24 = add i18 %sext_ln55_59, i18 %sext_ln55_58" [../hls/src/matmul.cpp:55]   --->   Operation 376 'add' 'add_ln55_24' <Predicate = true> <Delay = 0.86> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.86> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_21 : Operation 377 [1/1] (0.00ns)   --->   "%sext_ln55_60 = sext i18 %add_ln55_24" [../hls/src/matmul.cpp:55]   --->   Operation 377 'sext' 'sext_ln55_60' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 378 [1/1] (0.87ns)   --->   "%add_ln55_25 = add i19 %sext_ln55_60, i19 %sext_ln55_57" [../hls/src/matmul.cpp:55]   --->   Operation 378 'add' 'add_ln55_25' <Predicate = true> <Delay = 0.87> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.87> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+
+State 22 <SV = 21> <Delay = 7.30>
+ST_22 : Operation 379 [1/1] (0.00ns)   --->   "%sext_ln55_25 = sext i8 %gmem0_addr_read_11" [../hls/src/matmul.cpp:55]   --->   Operation 379 'sext' 'sext_ln55_25' <Predicate = true> <Delay = 0.00>
+ST_22 : Operation 380 [1/1] (0.00ns)   --->   "%sext_ln55_26 = sext i8 %gmem1_addr_11_read" [../hls/src/matmul.cpp:55]   --->   Operation 380 'sext' 'sext_ln55_26' <Predicate = true> <Delay = 0.00>
+ST_22 : Operation 381 [1/1] (7.30ns)   --->   "%gmem0_addr_read_12 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 381 'read' 'gmem0_addr_read_12' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_22 : Operation 382 [1/1] (7.30ns)   --->   "%gmem1_addr_12_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_12" [../hls/src/matmul.cpp:55]   --->   Operation 382 'read' 'gmem1_addr_12_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_22 : Operation 383 [1/8] (7.30ns)   --->   "%gmem1_load_13_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_13, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 383 'readreq' 'gmem1_load_13_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_22 : Operation 384 [2/8] (7.30ns)   --->   "%gmem1_load_14_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_14, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 384 'readreq' 'gmem1_load_14_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_22 : Operation 385 [3/8] (7.30ns)   --->   "%gmem1_load_15_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_15, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 385 'readreq' 'gmem1_load_15_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_22 : Operation 386 [3/3] (0.99ns) (grouped into DSP with root node add_ln55_27)   --->   "%mul_ln55_1 = mul i16 %sext_ln55_26, i16 %sext_ln55_25" [../hls/src/matmul.cpp:55]   --->   Operation 386 'mul' 'mul_ln55_1' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_22 : Operation 387 [1/1] (0.00ns)   --->   "%sext_ln55_41 = sext i16 %mul_ln55_2" [../hls/src/matmul.cpp:55]   --->   Operation 387 'sext' 'sext_ln55_41' <Predicate = true> <Delay = 0.00>
+ST_22 : Operation 388 [1/3] (0.00ns) (grouped into DSP with root node add_ln55_26)   --->   "%mul_ln55_14 = mul i16 %sext_ln55_22, i16 %sext_ln55_21" [../hls/src/matmul.cpp:55]   --->   Operation 388 'mul' 'mul_ln55_14' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_22 : Operation 389 [1/1] (0.00ns) (grouped into DSP with root node add_ln55_26)   --->   "%sext_ln55_53 = sext i16 %mul_ln55_14" [../hls/src/matmul.cpp:55]   --->   Operation 389 'sext' 'sext_ln55_53' <Predicate = true> <Delay = 0.00>
+ST_22 : Operation 390 [2/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_26 = add i17 %sext_ln55_41, i17 %sext_ln55_53" [../hls/src/matmul.cpp:55]   --->   Operation 390 'add' 'add_ln55_26' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 23 <SV = 22> <Delay = 7.30>
+ST_23 : Operation 391 [1/1] (0.00ns)   --->   "%sext_ln55_27 = sext i8 %gmem0_addr_read_12" [../hls/src/matmul.cpp:55]   --->   Operation 391 'sext' 'sext_ln55_27' <Predicate = true> <Delay = 0.00>
+ST_23 : Operation 392 [1/1] (0.00ns)   --->   "%sext_ln55_29 = sext i8 %gmem1_addr_12_read" [../hls/src/matmul.cpp:55]   --->   Operation 392 'sext' 'sext_ln55_29' <Predicate = true> <Delay = 0.00>
+ST_23 : Operation 393 [1/1] (7.30ns)   --->   "%gmem0_addr_read_13 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 393 'read' 'gmem0_addr_read_13' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_23 : Operation 394 [1/1] (7.30ns)   --->   "%gmem1_addr_13_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_13" [../hls/src/matmul.cpp:55]   --->   Operation 394 'read' 'gmem1_addr_13_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_23 : Operation 395 [1/8] (7.30ns)   --->   "%gmem1_load_14_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_14, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 395 'readreq' 'gmem1_load_14_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_23 : Operation 396 [2/8] (7.30ns)   --->   "%gmem1_load_15_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_15, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 396 'readreq' 'gmem1_load_15_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_23 : Operation 397 [2/3] (0.99ns) (grouped into DSP with root node add_ln55_27)   --->   "%mul_ln55_1 = mul i16 %sext_ln55_26, i16 %sext_ln55_25" [../hls/src/matmul.cpp:55]   --->   Operation 397 'mul' 'mul_ln55_1' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_23 : Operation 398 [1/1] (1.65ns)   --->   "%mul_ln55_6 = mul i16 %sext_ln55_29, i16 %sext_ln55_27" [../hls/src/matmul.cpp:55]   --->   Operation 398 'mul' 'mul_ln55_6' <Predicate = true> <Delay = 1.65> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.65> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_23 : Operation 399 [1/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_26 = add i17 %sext_ln55_41, i17 %sext_ln55_53" [../hls/src/matmul.cpp:55]   --->   Operation 399 'add' 'add_ln55_26' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 24 <SV = 23> <Delay = 7.30>
+ST_24 : Operation 400 [1/1] (0.00ns)   --->   "%sext_ln55_30 = sext i8 %gmem0_addr_read_13" [../hls/src/matmul.cpp:55]   --->   Operation 400 'sext' 'sext_ln55_30' <Predicate = true> <Delay = 0.00>
+ST_24 : Operation 401 [1/1] (0.00ns)   --->   "%sext_ln55_32 = sext i8 %gmem1_addr_13_read" [../hls/src/matmul.cpp:55]   --->   Operation 401 'sext' 'sext_ln55_32' <Predicate = true> <Delay = 0.00>
+ST_24 : Operation 402 [1/1] (7.30ns)   --->   "%gmem0_addr_read_14 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 402 'read' 'gmem0_addr_read_14' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_24 : Operation 403 [1/1] (7.30ns)   --->   "%gmem1_addr_14_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_14" [../hls/src/matmul.cpp:55]   --->   Operation 403 'read' 'gmem1_addr_14_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_24 : Operation 404 [1/8] (7.30ns)   --->   "%gmem1_load_15_req = readreq i1 @_ssdm_op_ReadReq.m_axi.i8P1A, i8 %gmem1_addr_15, i64 1" [../hls/src/matmul.cpp:55]   --->   Operation 404 'readreq' 'gmem1_load_15_req' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_24 : Operation 405 [1/3] (0.00ns) (grouped into DSP with root node add_ln55_27)   --->   "%mul_ln55_1 = mul i16 %sext_ln55_26, i16 %sext_ln55_25" [../hls/src/matmul.cpp:55]   --->   Operation 405 'mul' 'mul_ln55_1' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_24 : Operation 406 [1/1] (0.00ns) (grouped into DSP with root node add_ln55_27)   --->   "%sext_ln55_40 = sext i16 %mul_ln55_1" [../hls/src/matmul.cpp:55]   --->   Operation 406 'sext' 'sext_ln55_40' <Predicate = true> <Delay = 0.00>
+ST_24 : Operation 407 [1/1] (0.00ns)   --->   "%sext_ln55_47 = sext i16 %mul_ln55_8" [../hls/src/matmul.cpp:55]   --->   Operation 407 'sext' 'sext_ln55_47' <Predicate = true> <Delay = 0.00>
+ST_24 : Operation 408 [3/3] (0.99ns) (grouped into DSP with root node add_ln55_29)   --->   "%mul_ln55_10 = mul i16 %sext_ln55_32, i16 %sext_ln55_30" [../hls/src/matmul.cpp:55]   --->   Operation 408 'mul' 'mul_ln55_10' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_24 : Operation 409 [2/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_27 = add i17 %sext_ln55_47, i17 %sext_ln55_40" [../hls/src/matmul.cpp:55]   --->   Operation 409 'add' 'add_ln55_27' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 25 <SV = 24> <Delay = 7.30>
+ST_25 : Operation 410 [1/1] (0.00ns)   --->   "%sext_ln55_33 = sext i8 %gmem0_addr_read_14" [../hls/src/matmul.cpp:55]   --->   Operation 410 'sext' 'sext_ln55_33' <Predicate = true> <Delay = 0.00>
+ST_25 : Operation 411 [1/1] (0.00ns)   --->   "%sext_ln55_35 = sext i8 %gmem1_addr_14_read" [../hls/src/matmul.cpp:55]   --->   Operation 411 'sext' 'sext_ln55_35' <Predicate = true> <Delay = 0.00>
+ST_25 : Operation 412 [1/1] (7.30ns)   --->   "%gmem0_addr_read_15 = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [../hls/src/matmul.cpp:55]   --->   Operation 412 'read' 'gmem0_addr_read_15' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_25 : Operation 413 [1/1] (7.30ns)   --->   "%gmem1_addr_15_read = read i8 @_ssdm_op_Read.m_axi.i8P1A, i8 %gmem1_addr_15" [../hls/src/matmul.cpp:55]   --->   Operation 413 'read' 'gmem1_addr_15_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_25 : Operation 414 [2/3] (0.99ns) (grouped into DSP with root node add_ln55_29)   --->   "%mul_ln55_10 = mul i16 %sext_ln55_32, i16 %sext_ln55_30" [../hls/src/matmul.cpp:55]   --->   Operation 414 'mul' 'mul_ln55_10' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_25 : Operation 415 [1/1] (1.65ns)   --->   "%mul_ln55_13 = mul i16 %sext_ln55_35, i16 %sext_ln55_33" [../hls/src/matmul.cpp:55]   --->   Operation 415 'mul' 'mul_ln55_13' <Predicate = true> <Delay = 1.65> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.65> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_25 : Operation 416 [1/1] (0.00ns)   --->   "%sext_ln55_62 = sext i17 %add_ln55_26" [../hls/src/matmul.cpp:55]   --->   Operation 416 'sext' 'sext_ln55_62' <Predicate = true> <Delay = 0.00>
+ST_25 : Operation 417 [1/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_27 = add i17 %sext_ln55_47, i17 %sext_ln55_40" [../hls/src/matmul.cpp:55]   --->   Operation 417 'add' 'add_ln55_27' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_25 : Operation 418 [1/1] (0.00ns)   --->   "%sext_ln55_63 = sext i17 %add_ln55_27" [../hls/src/matmul.cpp:55]   --->   Operation 418 'sext' 'sext_ln55_63' <Predicate = true> <Delay = 0.00>
+ST_25 : Operation 419 [1/1] (0.86ns)   --->   "%add_ln55_28 = add i18 %sext_ln55_63, i18 %sext_ln55_62" [../hls/src/matmul.cpp:55]   --->   Operation 419 'add' 'add_ln55_28' <Predicate = true> <Delay = 0.86> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.86> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+
+State 26 <SV = 25> <Delay = 0.99>
+ST_26 : Operation 420 [1/1] (0.00ns)   --->   "%sext_ln55_36 = sext i8 %gmem0_addr_read_15" [../hls/src/matmul.cpp:55]   --->   Operation 420 'sext' 'sext_ln55_36' <Predicate = true> <Delay = 0.00>
+ST_26 : Operation 421 [1/1] (0.00ns)   --->   "%sext_ln55_38 = sext i8 %gmem1_addr_15_read" [../hls/src/matmul.cpp:55]   --->   Operation 421 'sext' 'sext_ln55_38' <Predicate = true> <Delay = 0.00>
+ST_26 : Operation 422 [1/1] (0.00ns)   --->   "%sext_ln55_45 = sext i16 %mul_ln55_6" [../hls/src/matmul.cpp:55]   --->   Operation 422 'sext' 'sext_ln55_45' <Predicate = true> <Delay = 0.00>
+ST_26 : Operation 423 [1/3] (0.00ns) (grouped into DSP with root node add_ln55_29)   --->   "%mul_ln55_10 = mul i16 %sext_ln55_32, i16 %sext_ln55_30" [../hls/src/matmul.cpp:55]   --->   Operation 423 'mul' 'mul_ln55_10' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_26 : Operation 424 [1/1] (0.00ns) (grouped into DSP with root node add_ln55_29)   --->   "%sext_ln55_49 = sext i16 %mul_ln55_10" [../hls/src/matmul.cpp:55]   --->   Operation 424 'sext' 'sext_ln55_49' <Predicate = true> <Delay = 0.00>
+ST_26 : Operation 425 [3/3] (0.99ns) (grouped into DSP with root node add_ln55_30)   --->   "%mul_ln55_15 = mul i16 %sext_ln55_38, i16 %sext_ln55_36" [../hls/src/matmul.cpp:55]   --->   Operation 425 'mul' 'mul_ln55_15' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_26 : Operation 426 [2/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_29 = add i17 %sext_ln55_45, i17 %sext_ln55_49" [../hls/src/matmul.cpp:55]   --->   Operation 426 'add' 'add_ln55_29' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 27 <SV = 26> <Delay = 0.99>
+ST_27 : Operation 427 [2/3] (0.99ns) (grouped into DSP with root node add_ln55_30)   --->   "%mul_ln55_15 = mul i16 %sext_ln55_38, i16 %sext_ln55_36" [../hls/src/matmul.cpp:55]   --->   Operation 427 'mul' 'mul_ln55_15' <Predicate = true> <Delay = 0.99> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_27 : Operation 428 [1/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_29 = add i17 %sext_ln55_45, i17 %sext_ln55_49" [../hls/src/matmul.cpp:55]   --->   Operation 428 'add' 'add_ln55_29' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 28 <SV = 27> <Delay = 0.64>
+ST_28 : Operation 429 [1/1] (0.00ns)   --->   "%sext_ln55_52 = sext i16 %mul_ln55_13" [../hls/src/matmul.cpp:55]   --->   Operation 429 'sext' 'sext_ln55_52' <Predicate = true> <Delay = 0.00>
+ST_28 : Operation 430 [1/3] (0.00ns) (grouped into DSP with root node add_ln55_30)   --->   "%mul_ln55_15 = mul i16 %sext_ln55_38, i16 %sext_ln55_36" [../hls/src/matmul.cpp:55]   --->   Operation 430 'mul' 'mul_ln55_15' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_28 : Operation 431 [1/1] (0.00ns) (grouped into DSP with root node add_ln55_30)   --->   "%sext_ln55_54 = sext i16 %mul_ln55_15" [../hls/src/matmul.cpp:55]   --->   Operation 431 'sext' 'sext_ln55_54' <Predicate = true> <Delay = 0.00>
+ST_28 : Operation 432 [2/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_30 = add i17 %sext_ln55_52, i17 %sext_ln55_54" [../hls/src/matmul.cpp:55]   --->   Operation 432 'add' 'add_ln55_30' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+
+State 29 <SV = 28> <Delay = 7.30>
+ST_29 : Operation 433 [1/1] (0.00ns)   --->   "%trunc_ln = partselect i62 @_ssdm_op_PartSelect.i62.i64.i32.i32, i64 %C_read, i32 2, i32 63" [../hls/src/matmul.cpp:43]   --->   Operation 433 'partselect' 'trunc_ln' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 434 [1/1] (0.00ns)   --->   "%sext_ln43 = sext i62 %trunc_ln" [../hls/src/matmul.cpp:43]   --->   Operation 434 'sext' 'sext_ln43' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 435 [1/1] (0.00ns)   --->   "%gmem2_addr = getelementptr i32 %gmem2, i64 %sext_ln43" [../hls/src/matmul.cpp:43]   --->   Operation 435 'getelementptr' 'gmem2_addr' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 436 [1/1] (7.30ns)   --->   "%empty = writereq i1 @_ssdm_op_WriteReq.m_axi.p1i32, i32 %gmem2_addr, i64 256" [../hls/src/matmul.cpp:43]   --->   Operation 436 'writereq' 'empty' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 9> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_29 : Operation 437 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc23"   --->   Operation 437 'br' 'br_ln0' <Predicate = (first_iter_0)> <Delay = 0.00>
+ST_29 : Operation 438 [1/1] (0.00ns)   --->   "%sext_ln55_61 = sext i19 %add_ln55_25" [../hls/src/matmul.cpp:55]   --->   Operation 438 'sext' 'sext_ln55_61' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 439 [1/1] (0.00ns)   --->   "%sext_ln55_64 = sext i18 %add_ln55_28" [../hls/src/matmul.cpp:55]   --->   Operation 439 'sext' 'sext_ln55_64' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 440 [1/1] (0.00ns)   --->   "%sext_ln55_65 = sext i17 %add_ln55_29" [../hls/src/matmul.cpp:55]   --->   Operation 440 'sext' 'sext_ln55_65' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 441 [1/2] (0.64ns) (root node of the DSP)   --->   "%add_ln55_30 = add i17 %sext_ln55_52, i17 %sext_ln55_54" [../hls/src/matmul.cpp:55]   --->   Operation 441 'add' 'add_ln55_30' <Predicate = true> <Delay = 0.64> <CoreInst = "DSP48">   --->   Core 124 'DSP48' <Latency = 3> <II = 1> <Delay = 0.53> <IPBlock> <Opcode : '' 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_29 : Operation 442 [1/1] (0.00ns)   --->   "%sext_ln55_66 = sext i17 %add_ln55_30" [../hls/src/matmul.cpp:55]   --->   Operation 442 'sext' 'sext_ln55_66' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 443 [1/1] (0.86ns)   --->   "%add_ln55_31 = add i18 %sext_ln55_66, i18 %sext_ln55_65" [../hls/src/matmul.cpp:55]   --->   Operation 443 'add' 'add_ln55_31' <Predicate = true> <Delay = 0.86> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.86> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_29 : Operation 444 [1/1] (0.00ns)   --->   "%sext_ln55_67 = sext i18 %add_ln55_31" [../hls/src/matmul.cpp:55]   --->   Operation 444 'sext' 'sext_ln55_67' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 445 [1/1] (0.87ns)   --->   "%add_ln55_32 = add i19 %sext_ln55_67, i19 %sext_ln55_64" [../hls/src/matmul.cpp:55]   --->   Operation 445 'add' 'add_ln55_32' <Predicate = true> <Delay = 0.87> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.87> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_29 : Operation 446 [1/1] (0.00ns)   --->   "%sext_ln55_68 = sext i19 %add_ln55_32" [../hls/src/matmul.cpp:55]   --->   Operation 446 'sext' 'sext_ln55_68' <Predicate = true> <Delay = 0.00>
+ST_29 : Operation 447 [1/1] (0.88ns)   --->   "%sum = add i20 %sext_ln55_68, i20 %sext_ln55_61" [../hls/src/matmul.cpp:55]   --->   Operation 447 'add' 'sum' <Predicate = true> <Delay = 0.88> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.88> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+
+State 30 <SV = 29> <Delay = 7.30>
+ST_30 : Operation 448 [1/1] (0.00ns)   --->   "%specloopname_ln0 = specloopname void @_ssdm_op_SpecLoopName, void @row_loop_col_loop_str"   --->   Operation 448 'specloopname' 'specloopname_ln0' <Predicate = true> <Delay = 0.00>
+ST_30 : Operation 449 [1/1] (0.00ns)   --->   "%speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 256, i64 256, i64 256"   --->   Operation 449 'speclooptripcount' 'speclooptripcount_ln0' <Predicate = true> <Delay = 0.00>
+ST_30 : Operation 450 [1/1] (0.00ns)   --->   "%specpipeline_ln46 = specpipeline void @_ssdm_op_SpecPipeline, i32 4294967295, i32 0, i32 0, i32 0, void @empty" [../hls/src/matmul.cpp:46]   --->   Operation 450 'specpipeline' 'specpipeline_ln46' <Predicate = true> <Delay = 0.00>
+ST_30 : Operation 451 [1/1] (0.00ns)   --->   "%sext_ln49 = sext i20 %sum" [../hls/src/matmul.cpp:49]   --->   Operation 451 'sext' 'sext_ln49' <Predicate = true> <Delay = 0.00>
+ST_30 : Operation 452 [1/1] (7.30ns)   --->   "%write_ln59 = write void @_ssdm_op_Write.m_axi.p1i32, i32 %gmem2_addr, i32 %sext_ln49, i4 15" [../hls/src/matmul.cpp:59]   --->   Operation 452 'write' 'write_ln59' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 5> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 31 <SV = 30> <Delay = 7.30>
+ST_31 : Operation 453 [5/5] (7.30ns)   --->   "%empty_21 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i32, i32 %gmem2_addr" [../hls/src/matmul.cpp:62]   --->   Operation 453 'writeresp' 'empty_21' <Predicate = (icmp_ln43)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 32 <SV = 31> <Delay = 7.30>
+ST_32 : Operation 454 [4/5] (7.30ns)   --->   "%empty_21 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i32, i32 %gmem2_addr" [../hls/src/matmul.cpp:62]   --->   Operation 454 'writeresp' 'empty_21' <Predicate = (icmp_ln43)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 33 <SV = 32> <Delay = 7.30>
+ST_33 : Operation 455 [3/5] (7.30ns)   --->   "%empty_21 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i32, i32 %gmem2_addr" [../hls/src/matmul.cpp:62]   --->   Operation 455 'writeresp' 'empty_21' <Predicate = (icmp_ln43)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 34 <SV = 33> <Delay = 7.30>
+ST_34 : Operation 456 [2/5] (7.30ns)   --->   "%empty_21 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i32, i32 %gmem2_addr" [../hls/src/matmul.cpp:62]   --->   Operation 456 'writeresp' 'empty_21' <Predicate = (icmp_ln43)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 35 <SV = 34> <Delay = 7.30>
+ST_35 : Operation 457 [1/5] (7.30ns)   --->   "%empty_21 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i32, i32 %gmem2_addr" [../hls/src/matmul.cpp:62]   --->   Operation 457 'writeresp' 'empty_21' <Predicate = (icmp_ln43)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_35 : Operation 458 [1/1] (0.00ns)   --->   "%br_ln0 = br void %new.latch.for.inc23"   --->   Operation 458 'br' 'br_ln0' <Predicate = (icmp_ln43)> <Delay = 0.00>
+ST_35 : Operation 459 [1/1] (0.42ns)   --->   "%ret_ln62 = ret" [../hls/src/matmul.cpp:62]   --->   Operation 459 'ret' 'ret_ln62' <Predicate = (icmp_ln43)> <Delay = 0.42>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
+
+ <State 1>: 2.085ns
+The critical path consists of the following:
+	s_axi read operation ('A_read', ../hls/src/matmul.cpp:31) on port 'A' (../hls/src/matmul.cpp:31) [27]  (1.000 ns)
+	'add' operation 64 bit ('empty_19', ../hls/src/matmul.cpp:43) [55]  (1.085 ns)
+
+ <State 2>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_20', ../hls/src/matmul.cpp:52) on port 'gmem0' (../hls/src/matmul.cpp:52) [61]  (7.300 ns)
+
+ <State 3>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_20', ../hls/src/matmul.cpp:52) on port 'gmem0' (../hls/src/matmul.cpp:52) [61]  (7.300 ns)
+
+ <State 4>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_20', ../hls/src/matmul.cpp:52) on port 'gmem0' (../hls/src/matmul.cpp:52) [61]  (7.300 ns)
+
+ <State 5>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_20', ../hls/src/matmul.cpp:52) on port 'gmem0' (../hls/src/matmul.cpp:52) [61]  (7.300 ns)
+
+ <State 6>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_20', ../hls/src/matmul.cpp:52) on port 'gmem0' (../hls/src/matmul.cpp:52) [61]  (7.300 ns)
+
+ <State 7>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_20', ../hls/src/matmul.cpp:52) on port 'gmem0' (../hls/src/matmul.cpp:52) [61]  (7.300 ns)
+
+ <State 8>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_20', ../hls/src/matmul.cpp:52) on port 'gmem0' (../hls/src/matmul.cpp:52) [61]  (7.300 ns)
+
+ <State 9>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_20', ../hls/src/matmul.cpp:52) on port 'gmem0' (../hls/src/matmul.cpp:52) [61]  (7.300 ns)
+
+ <State 10>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [62]  (7.300 ns)
+
+ <State 11>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_1', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [69]  (7.300 ns)
+
+ <State 12>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_2', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [81]  (7.300 ns)
+
+ <State 13>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_3', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [90]  (7.300 ns)
+
+ <State 14>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_4', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [99]  (7.300 ns)
+
+ <State 15>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_5', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [109]  (7.300 ns)
+
+ <State 16>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_6', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [118]  (7.300 ns)
+
+ <State 17>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_7', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [127]  (7.300 ns)
+
+ <State 18>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_8', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [136]  (7.300 ns)
+
+ <State 19>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_9', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [145]  (7.300 ns)
+
+ <State 20>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_10', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [154]  (7.300 ns)
+
+ <State 21>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_11', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [163]  (7.300 ns)
+
+ <State 22>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_12', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [172]  (7.300 ns)
+
+ <State 23>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_13', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [181]  (7.300 ns)
+
+ <State 24>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_14', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [190]  (7.300 ns)
+
+ <State 25>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem0_addr_read_15', ../hls/src/matmul.cpp:55) on port 'gmem0' (../hls/src/matmul.cpp:55) [199]  (7.300 ns)
+
+ <State 26>: 0.996ns
+The critical path consists of the following:
+	'mul' operation 16 bit of DSP[262] ('mul_ln55_15', ../hls/src/matmul.cpp:55) [238]  (0.996 ns)
+
+ <State 27>: 0.996ns
+The critical path consists of the following:
+	'mul' operation 16 bit of DSP[262] ('mul_ln55_15', ../hls/src/matmul.cpp:55) [238]  (0.996 ns)
+
+ <State 28>: 0.645ns
+The critical path consists of the following:
+	'add' operation 17 bit of DSP[262] ('add_ln55_30', ../hls/src/matmul.cpp:55) [262]  (0.645 ns)
+
+ <State 29>: 7.300ns
+The critical path consists of the following:
+	'getelementptr' operation 32 bit ('gmem2_addr', ../hls/src/matmul.cpp:43) [38]  (0.000 ns)
+	bus request operation ('empty', ../hls/src/matmul.cpp:43) on port 'gmem2' (../hls/src/matmul.cpp:43) [41]  (7.300 ns)
+
+ <State 30>: 7.300ns
+The critical path consists of the following:
+	bus write operation ('write_ln59', ../hls/src/matmul.cpp:59) on port 'gmem2' (../hls/src/matmul.cpp:59) [270]  (7.300 ns)
+
+ <State 31>: 7.300ns
+The critical path consists of the following:
+	bus response operation ('empty_21', ../hls/src/matmul.cpp:62) on port 'gmem2' (../hls/src/matmul.cpp:62) [278]  (7.300 ns)
+
+ <State 32>: 7.300ns
+The critical path consists of the following:
+	bus response operation ('empty_21', ../hls/src/matmul.cpp:62) on port 'gmem2' (../hls/src/matmul.cpp:62) [278]  (7.300 ns)
+
+ <State 33>: 7.300ns
+The critical path consists of the following:
+	bus response operation ('empty_21', ../hls/src/matmul.cpp:62) on port 'gmem2' (../hls/src/matmul.cpp:62) [278]  (7.300 ns)
+
+ <State 34>: 7.300ns
+The critical path consists of the following:
+	bus response operation ('empty_21', ../hls/src/matmul.cpp:62) on port 'gmem2' (../hls/src/matmul.cpp:62) [278]  (7.300 ns)
+
+ <State 35>: 7.300ns
+The critical path consists of the following:
+	bus response operation ('empty_21', ../hls/src/matmul.cpp:62) on port 'gmem2' (../hls/src/matmul.cpp:62) [278]  (7.300 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+	State 9
+	State 10
+	State 11
+	State 12
+	State 13
+	State 14
+	State 15
+	State 16
+	State 17
+	State 18
+	State 19
+	State 20
+	State 21
+	State 22
+	State 23
+	State 24
+	State 25
+	State 26
+	State 27
+	State 28
+	State 29
+	State 30
+	State 31
+	State 32
+	State 33
+	State 34
+	State 35
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

@@ -1,0 +1,15 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../../hls/adder/tb/adder_tb.cpp in debug mode
+   Compiling ../../../../../hls/adder/src/adder.cpp in debug mode
+   Generating csim.exe
+PASS: Test 1 - 10 + 20 = 30
+PASS: Test 2 - -15 + 25 = 10
+PASS: Test 3 - 0 + 100 = 100
+PASS: Test 4 - -50 + -30 = -80
+
+==========================================
+All tests passed!
+==========================================
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

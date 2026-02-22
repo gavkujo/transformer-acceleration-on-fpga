@@ -1,0 +1,31 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../../hls/tb/matmul_tb.cpp in debug mode
+   Compiling ../../../../../hls/src/matmul.cpp in debug mode
+   Generating csim.exe
+==========================================
+16x16 INT8 MatMul Testbench
+==========================================
+
+========================================
+Test 1: Simple Known Values
+========================================
+PASS: Simple test completed
+
+========================================
+Test 2: PyTorch Golden Vectors
+========================================
+ERROR: Cannot open file: ../../models/pytorch/test_vectors/A_16x16.dat
+WARNING: Cannot load A matrix, using random values
+ERROR: Cannot open file: ../../models/pytorch/test_vectors/B_16x16.dat
+WARNING: Cannot load B matrix, using random values
+ERROR: Cannot open file: ../../models/pytorch/test_vectors/C_golden_16x16.dat
+WARNING: No golden reference found, skipping verification
+Output saved to C_output_16x16.dat
+Run: python ../../models/pytorch/generate_test_vectors.py
+
+==========================================
+Test Summary: 2/2 passed
+==========================================
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************
