@@ -1,0 +1,235 @@
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Fri Feb 27 10:26:18 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source build_design_simple.tcl
+# set SCRIPT_DIR   [file normalize [file dirname [info script]]]
+# set DESIGN_NAME  "kr260_transformer_validate"
+# set BD_NAME      "design_1"
+# set BOARD_PART   "xilinx.com:kr260_som:part0:1.1"
+# set PART         "xck26-sfvc784-2LV-c"
+# set IP_REPO_PATH [file normalize "$SCRIPT_DIR/ip_repo"]
+# set PROJ_DIR     [file normalize "$SCRIPT_DIR/$DESIGN_NAME"]
+# puts "INFO: IP repo   : $IP_REPO_PATH"
+INFO: IP repo   : /home/mlda/Desktop/Garv/basic_charlm/hw_design/ip_repo
+# puts "INFO: Proj dir  : $PROJ_DIR"
+INFO: Proj dir  : /home/mlda/Desktop/Garv/basic_charlm/hw_design/kr260_transformer_validate
+# foreach ip_dir {attention_ip matmul_ip} {
+#     if {![file isdirectory "$IP_REPO_PATH/$ip_dir"]} {
+#         puts "ERROR: IP not found at $IP_REPO_PATH/$ip_dir"
+#         puts "       Synthesise HLS kernels first."
+#         exit 1
+#     }
+# }
+# create_project $DESIGN_NAME $PROJ_DIR -part $PART -force
+# set_property BOARD_PART  $BOARD_PART   [current_project]
+# set_property IP_REPO_PATHS $IP_REPO_PATH [current_project]
+# update_ip_catalog
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/mlda/Desktop/Garv/basic_charlm/hw_design/ip_repo'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2024.2/data/ip'.
+# create_bd_design design_1
+Wrote  : </home/mlda/Desktop/Garv/basic_charlm/hw_design/kr260_transformer_validate/kr260_transformer_validate.srcs/sources_1/bd/design_1/design_1.bd> 
+# set zynq [create_bd_cell -type ip -vlnv xilinx.com:ip:zynq_ultra_ps_e:3.5 zynq_ultra_ps_e_0]
+# apply_bd_automation -rule xilinx.com:bd_rule:zynq_ultra_ps_e \
+#                     -config {apply_board_preset "1"} $zynq
+INFO: [PSU-1]  DP_AUDIO clock source: RPLL is also being used by other peripheral clocks. Their outputs may get impacted if any driver changes DP_AUDIO PLL source to support runtime audio change 
+# set_property CONFIG.PSU__USE__M_AXI_GP0 {1} $zynq
+# set_property CONFIG.PSU__USE__M_AXI_GP1 {0} $zynq
+INFO: [PSU-1]  DP_AUDIO clock source: RPLL is also being used by other peripheral clocks. Their outputs may get impacted if any driver changes DP_AUDIO PLL source to support runtime audio change 
+# set_property CONFIG.PSU__USE__S_AXI_GP2 {1} $zynq
+INFO: [PSU-1]  DP_AUDIO clock source: RPLL is also being used by other peripheral clocks. Their outputs may get impacted if any driver changes DP_AUDIO PLL source to support runtime audio change 
+# set_property CONFIG.PSU__SAXIGP2__DATA_WIDTH {64} $zynq
+INFO: [PSU-1]  DP_AUDIO clock source: RPLL is also being used by other peripheral clocks. Their outputs may get impacted if any driver changes DP_AUDIO PLL source to support runtime audio change 
+# set_property CONFIG.PSU__USE__S_AXI_GP3 {1} $zynq
+INFO: [PSU-1]  DP_AUDIO clock source: RPLL is also being used by other peripheral clocks. Their outputs may get impacted if any driver changes DP_AUDIO PLL source to support runtime audio change 
+# set_property CONFIG.PSU__SAXIGP3__DATA_WIDTH {64} $zynq
+INFO: [PSU-1]  DP_AUDIO clock source: RPLL is also being used by other peripheral clocks. Their outputs may get impacted if any driver changes DP_AUDIO PLL source to support runtime audio change 
+# set_property CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ {100} $zynq
+# set attn_ip [create_bd_cell -type ip -vlnv xilinx.com:hls:charlm_attention:1.0 charlm_attention_0]
+# set mm_names {charlm_matmul_wq charlm_matmul_wk charlm_matmul_wv charlm_matmul_wo \
+#               charlm_matmul_w1lo charlm_matmul_w1hi \
+#               charlm_matmul_w2lo charlm_matmul_w2hi}
+# foreach mm_name $mm_names {
+#     create_bd_cell -type ip -vlnv xilinx.com:hls:charlm_matmul:1.0 $mm_name
+# }
+# set sc0 [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 smartconnect_0]
+# set_property CONFIG.NUM_SI {16} $sc0
+# set_property CONFIG.NUM_MI {1}  $sc0
+# set sc1 [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 smartconnect_1]
+# set_property CONFIG.NUM_SI {6}  $sc1
+# set_property CONFIG.NUM_MI {1}  $sc1
+# set axic [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 axi_interconnect_0]
+# set_property CONFIG.NUM_SI {1} $axic
+# set_property CONFIG.NUM_MI {9} $axic
+INFO: [Ipptcl 7-1463] No Compatible Board Interface found. Board Tab not created in customize GUI
+# set rst [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 proc_sys_reset_0]
+# set clk_pins [list \
+#     zynq_ultra_ps_e_0/maxihpm0_fpd_aclk \
+#     zynq_ultra_ps_e_0/saxihp0_fpd_aclk  \
+#     zynq_ultra_ps_e_0/saxihp1_fpd_aclk  \
+#     charlm_attention_0/ap_clk            \
+#     smartconnect_0/aclk                  \
+#     smartconnect_1/aclk                  \
+#     axi_interconnect_0/ACLK              \
+#     axi_interconnect_0/S00_ACLK          \
+#     proc_sys_reset_0/slowest_sync_clk]
+# set mi_idx 0
+# foreach mm_name $mm_names {
+#     lappend clk_pins ${mm_name}/ap_clk
+#     lappend clk_pins [format "axi_interconnect_0/M%02d_ACLK" $mi_idx]
+#     incr mi_idx
+# }
+# lappend clk_pins "axi_interconnect_0/M08_ACLK"
+# set clk_objs {}
+# foreach p $clk_pins { lappend clk_objs [get_bd_pins $p] }
+# connect_bd_net [get_bd_pins zynq_ultra_ps_e_0/pl_clk0] {*}$clk_objs
+# set hpm1_pin [get_bd_pins -quiet zynq_ultra_ps_e_0/maxihpm1_fpd_aclk]
+# if {[llength $hpm1_pin]} {
+#     connect_bd_net [get_bd_pins zynq_ultra_ps_e_0/pl_clk0] $hpm1_pin
+# }
+# connect_bd_net [get_bd_pins zynq_ultra_ps_e_0/pl_resetn0] \
+#                [get_bd_pins proc_sys_reset_0/ext_reset_in]
+# set ic_rst [list \
+#     proc_sys_reset_0/interconnect_aresetn \
+#     smartconnect_0/aresetn                \
+#     smartconnect_1/aresetn                \
+#     axi_interconnect_0/ARESETN            \
+#     axi_interconnect_0/S00_ARESETN]
+# set mi_idx 0
+# foreach mm_name $mm_names {
+#     lappend ic_rst [format "axi_interconnect_0/M%02d_ARESETN" $mi_idx]
+#     incr mi_idx
+# }
+# lappend ic_rst "axi_interconnect_0/M08_ARESETN"
+# set ic_rst_objs {}
+# foreach p $ic_rst { lappend ic_rst_objs [get_bd_pins $p] }
+# connect_bd_net {*}$ic_rst_objs
+# set pr_rst [list proc_sys_reset_0/peripheral_aresetn charlm_attention_0/ap_rst_n]
+# foreach mm_name $mm_names { lappend pr_rst ${mm_name}/ap_rst_n }
+# set pr_rst_objs {}
+# foreach p $pr_rst { lappend pr_rst_objs [get_bd_pins $p] }
+# connect_bd_net {*}$pr_rst_objs
+# connect_bd_intf_net [get_bd_intf_pins zynq_ultra_ps_e_0/M_AXI_HPM0_FPD] \
+#                     [get_bd_intf_pins axi_interconnect_0/S00_AXI]
+# set mi_idx 0
+# foreach mm_name $mm_names {
+#     connect_bd_intf_net \
+#         [get_bd_intf_pins [format "axi_interconnect_0/M%02d_AXI" $mi_idx]] \
+#         [get_bd_intf_pins ${mm_name}/s_axi_control]
+#     incr mi_idx
+# }
+# connect_bd_intf_net [get_bd_intf_pins axi_interconnect_0/M08_AXI] \
+#                     [get_bd_intf_pins charlm_attention_0/s_axi_control]
+# set sc1_idx 0
+# foreach hls_port {m_axi_gmem0 m_axi_gmem1 m_axi_gmem2 m_axi_gmem3 m_axi_gmem4 m_axi_gmem5} {
+#     connect_bd_intf_net \
+#         [get_bd_intf_pins charlm_attention_0/$hls_port] \
+#         [get_bd_intf_pins [format "smartconnect_1/S%02d_AXI" $sc1_idx]]
+#     incr sc1_idx
+# }
+# connect_bd_intf_net [get_bd_intf_pins smartconnect_1/M00_AXI] \
+#                     [get_bd_intf_pins zynq_ultra_ps_e_0/S_AXI_HP1_FPD]
+# set sc0_idx 0
+# foreach mm_name $mm_names {
+#     foreach hls_port {m_axi_gmem0 m_axi_gmem1} {
+#         connect_bd_intf_net \
+#             [get_bd_intf_pins ${mm_name}/$hls_port] \
+#             [get_bd_intf_pins [format "smartconnect_0/S%02d_AXI" $sc0_idx]]
+#         incr sc0_idx
+#     }
+# }
+# connect_bd_intf_net [get_bd_intf_pins smartconnect_0/M00_AXI] \
+#                     [get_bd_intf_pins zynq_ultra_ps_e_0/S_AXI_HP0_FPD]
+# set mm_offset 0xA0001000
+# foreach mm_name $mm_names {
+#     assign_bd_address \
+#         [get_bd_addr_segs ${mm_name}/s_axi_control/Reg] \
+#         -offset $mm_offset -range 4K
+#     incr mm_offset 0x1000
+# }
+Slave segment '/charlm_matmul_wq/s_axi_control/Reg' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_1000 [ 4K ]>.
+Slave segment '/charlm_matmul_wk/s_axi_control/Reg' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_2000 [ 4K ]>.
+Slave segment '/charlm_matmul_wv/s_axi_control/Reg' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_3000 [ 4K ]>.
+Slave segment '/charlm_matmul_wo/s_axi_control/Reg' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_4000 [ 4K ]>.
+Slave segment '/charlm_matmul_w1lo/s_axi_control/Reg' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_5000 [ 4K ]>.
+Slave segment '/charlm_matmul_w1hi/s_axi_control/Reg' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_6000 [ 4K ]>.
+Slave segment '/charlm_matmul_w2lo/s_axi_control/Reg' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_7000 [ 4K ]>.
+Slave segment '/charlm_matmul_w2hi/s_axi_control/Reg' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_8000 [ 4K ]>.
+# assign_bd_address \
+#     [get_bd_addr_segs {charlm_attention_0/s_axi_control/Reg}] \
+#     -offset 0xA0000000 -range 4K
+Slave segment '/charlm_attention_0/s_axi_control/Reg' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_0000 [ 4K ]>.
+# assign_bd_address \
+#     [get_bd_addr_segs {zynq_ultra_ps_e_0/SAXIGP2/HP0_DDR_LOW}] \
+#     -offset 0x00000000 -range 2G -quiet
+# assign_bd_address \
+#     [get_bd_addr_segs {zynq_ultra_ps_e_0/SAXIGP3/HP1_DDR_LOW}] \
+#     -offset 0x00000000 -range 2G -quiet
+# puts "INFO: Validating block design..."
+INFO: Validating block design...
+WARNING: [BD 41-2670] Found an incomplete address path from address space '/charlm_matmul_w1hi/Data_m_axi_gmem2' to master interface '/charlm_matmul_w1hi/m_axi_gmem2'. Please either complete or remove this path to resolve.
+WARNING: [BD 41-2670] Found an incomplete address path from address space '/charlm_matmul_w1lo/Data_m_axi_gmem2' to master interface '/charlm_matmul_w1lo/m_axi_gmem2'. Please either complete or remove this path to resolve.
+WARNING: [BD 41-2670] Found an incomplete address path from address space '/charlm_matmul_w2hi/Data_m_axi_gmem2' to master interface '/charlm_matmul_w2hi/m_axi_gmem2'. Please either complete or remove this path to resolve.
+WARNING: [BD 41-2670] Found an incomplete address path from address space '/charlm_matmul_w2lo/Data_m_axi_gmem2' to master interface '/charlm_matmul_w2lo/m_axi_gmem2'. Please either complete or remove this path to resolve.
+WARNING: [BD 41-2670] Found an incomplete address path from address space '/charlm_matmul_wk/Data_m_axi_gmem2' to master interface '/charlm_matmul_wk/m_axi_gmem2'. Please either complete or remove this path to resolve.
+WARNING: [BD 41-2670] Found an incomplete address path from address space '/charlm_matmul_wo/Data_m_axi_gmem2' to master interface '/charlm_matmul_wo/m_axi_gmem2'. Please either complete or remove this path to resolve.
+WARNING: [BD 41-2670] Found an incomplete address path from address space '/charlm_matmul_wq/Data_m_axi_gmem2' to master interface '/charlm_matmul_wq/m_axi_gmem2'. Please either complete or remove this path to resolve.
+WARNING: [BD 41-2670] Found an incomplete address path from address space '/charlm_matmul_wv/Data_m_axi_gmem2' to master interface '/charlm_matmul_wv/m_axi_gmem2'. Please either complete or remove this path to resolve.
+INFO: [PSU-1]  DP_AUDIO clock source: RPLL is also being used by other peripheral clocks. Their outputs may get impacted if any driver changes DP_AUDIO PLL source to support runtime audio change 
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_1/S00_AXI' to master interface '/smartconnect_1/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_1/S01_AXI' to master interface '/smartconnect_1/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_1/S02_AXI' to master interface '/smartconnect_1/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_1/S03_AXI' to master interface '/smartconnect_1/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_1/S04_AXI' to master interface '/smartconnect_1/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_1/S05_AXI' to master interface '/smartconnect_1/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [xilinx.com:ip:smartconnect:1.0-1] design_1_smartconnect_1_0: SmartConnect design_1_smartconnect_1_0 is in High-performance Mode.
+INFO: [Ipptcl 7-1463] No Compatible Board Interface found. Board Tab not created in customize GUI
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S00_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S01_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S02_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S03_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S04_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S05_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S06_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S07_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S08_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S09_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S10_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S11_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S12_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S13_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S14_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x0000_0000 [ 2G ]> from slave interface '/smartconnect_0/S15_AXI' to master interface '/smartconnect_0/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [xilinx.com:ip:smartconnect:1.0-1] design_1_smartconnect_0_0: SmartConnect design_1_smartconnect_0_0 is in High-performance Mode.
+xit::source_ipfile: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1846.707 ; gain = 146.969 ; free physical = 52334 ; free virtual = 110618
+WARNING: [BD 41-237] Bus Interface property AWUSER_WIDTH does not match between /axi_interconnect_0/s00_couplers/auto_ds/S_AXI(0) and /zynq_ultra_ps_e_0/M_AXI_HPM0_FPD(16)
+WARNING: [BD 41-237] Bus Interface property ARUSER_WIDTH does not match between /axi_interconnect_0/s00_couplers/auto_ds/S_AXI(0) and /zynq_ultra_ps_e_0/M_AXI_HPM0_FPD(16)
+WARNING: [BD 41-237] Bus Interface property AWUSER_WIDTH does not match between /zynq_ultra_ps_e_0/S_AXI_HP0_FPD(1) and /smartconnect_0/M00_AXI(0)
+WARNING: [BD 41-237] Bus Interface property ARUSER_WIDTH does not match between /zynq_ultra_ps_e_0/S_AXI_HP0_FPD(1) and /smartconnect_0/M00_AXI(0)
+WARNING: [BD 41-237] Bus Interface property AWUSER_WIDTH does not match between /zynq_ultra_ps_e_0/S_AXI_HP1_FPD(1) and /smartconnect_1/M00_AXI(0)
+WARNING: [BD 41-237] Bus Interface property ARUSER_WIDTH does not match between /zynq_ultra_ps_e_0/S_AXI_HP1_FPD(1) and /smartconnect_1/M00_AXI(0)
+validate_bd_design: Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 1879.426 ; gain = 315.656 ; free physical = 52317 ; free virtual = 110601
+# set rc [catch {validate_bd_design} err]
+# if {$rc != 0} {
+#     puts "ERROR: validate_bd_design failed: $err"
+#     exit 1
+# }
+# save_bd_design
+Wrote  : </home/mlda/Desktop/Garv/basic_charlm/hw_design/kr260_transformer_validate/kr260_transformer_validate.srcs/sources_1/bd/design_1/design_1.bd> 
+# puts ""
+
+# puts "══════════════════════════════════════════════════"
+══════════════════════════════════════════════════
+# puts " Block design validation PASSED."
+ Block design validation PASSED.
+# puts " Run build_design.tcl to synthesise + bitstream."
+ Run build_design.tcl to synthesise + bitstream.
+# puts "══════════════════════════════════════════════════"
+══════════════════════════════════════════════════
+INFO: [Common 17-206] Exiting Vivado at Fri Feb 27 10:26:47 2026...
