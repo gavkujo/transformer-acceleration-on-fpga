@@ -1,6 +1,0 @@
-<pragmas>
-<pragma file="../hls/adder/src/adder.cpp" line="6" pragmaType="interface" parentfunction="adder" mode="s_axilite" port="a" bundle="" offset="-1" name="" clock="" impl="" register="0"/>
-<pragma file="../hls/adder/src/adder.cpp" line="7" pragmaType="interface" parentfunction="adder" mode="s_axilite" port="b" bundle="" offset="-1" name="" clock="" impl="" register="0"/>
-<pragma file="../hls/adder/src/adder.cpp" line="8" pragmaType="interface" parentfunction="adder" mode="s_axilite" port="sum" bundle="" offset="-1" name="" clock="" impl="" register="0"/>
-<pragma file="../hls/adder/src/adder.cpp" line="9" pragmaType="interface" parentfunction="adder" mode="s_axilite" port="" bundle="" offset="-1" name="" clock="" impl="" register="0"/>
-</pragmas>

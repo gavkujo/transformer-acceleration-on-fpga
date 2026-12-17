@@ -1,8 +1,0 @@
-matmul_mul_8s_8s_16_1_1
-matmul_mac_muladd_8s_8s_16s_17_4_1
-matmul_gmem0_m_axi
-matmul_gmem1_m_axi
-matmul_gmem2_m_axi
-matmul_control_s_axi
-matmul_flow_control_loop_pipe
-matmul

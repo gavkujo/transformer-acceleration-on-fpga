@@ -58,3 +58,21 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# =============================================================================
+# Vitis HLS / Vivado generated project trees (regenerate with the TCL scripts)
+# =============================================================================
+solution*/
+.autopilot/
+ip.tmp/
+hls.app
+**/scripts/adder_proj/
+**/scripts/matmul_baseline_16x16/
+
+# =============================================================================
+# LaTeX build files
+# =============================================================================
+*.aux
+*.out
+missfont.log
+paper/main.log
