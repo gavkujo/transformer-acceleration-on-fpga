@@ -1,0 +1,594 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+
+\definecolor{plc}{HTML}{257de0}
+\definecolor{psc}{HTML}{666666}
+\definecolor{acc}{HTML}{f47230}
+\definecolor{aqua}{HTML}{00b894}
+
+\tikzset{
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=3pt, minimum height=0.55cm},
+  plbox/.style={box, fill=plc!12, draw=plc},
+  psbox/.style={box, fill=psc!10, draw=psc},
+  memb/.style={box, fill=acc!12, draw=acc},
+  arr/.style={-{Latex[length=1.6mm]}, thick, draw=black!70},
+  lbl/.style={font=\tiny, text=black!70},
+}
+
+\title{\Large\bfseries From Matrix Multiply to a Language Model:\\
+An Incremental HLS Design of Transformer Inference on the AMD Kria KR260}
+\author{Garv Sachdev}
+\date{}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------------------
+\begin{abstract}
+We present a bottom-up implementation of transformer inference on the AMD Kria
+KR260 (Zynq UltraScale+ XCK26), built entirely in Vitis HLS and integrated with
+PYNQ. We follow an incremental design methodology in which each accelerator
+is verified in C-simulation against PyTorch reference outputs and synthesized
+at a 100\,MHz target. The sequence of designs comprises an INT8
+matrix-multiply primitive, tiled matrix multiply, multi-head attention with a
+LUT-based softmax, an AXI4-Stream dataflow variant, autoregressive attention
+with an on-chip KV cache, and an INT4 sliding-window attention core that reaches
+676--1{,}444 cycles per token using 13 DSPs. Fixing the softmax with a
+range-reduction exponential brings multi-head attention from 8{,}334\% to
+0.26\% maximum error, and the KV cache reduces per-token attention cost by
+17.7$\times$ over recomputation. We then build a complete single-layer BPE
+language model in which all eight weight matrices are held in BRAM inside
+dedicated INT8 GEMV cores, so per-token DDR traffic drops from 512\,KB to
+4\,KB. HLS estimates an $F_{\max}$ of at least 136.99\,MHz for every design.
+\end{abstract}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+
+Transformer inference~\cite{vaswani2017attention} is dominated by dense
+matrix--vector products and a softmax-normalized attention step. On an edge
+device such as the XCK26, both must fit within 288 BRAM\_18K blocks and 1{,}248
+DSP slices, alongside a quad-core Cortex-A53 host. This paper describes a complete
+path from a single HLS matrix multiply to a token-generating language model on
+the AMD Kria KR260, written in Vitis HLS~\cite{ug1399} and driven from Python
+through PYNQ.
+
+We adopt the incremental methodology shown in Fig.~\ref{fig:roadmap}. Each design
+step yields a synthesized, testbench-verified IP core that is characterized
+before the next step builds on it. Our contributions are:
+\begin{itemize}\setlength\itemsep{1pt}
+  \item A characterization of INT8 matrix multiply in HLS from an unoptimized
+        baseline to pipelined and tiled forms, in which compute is 1.2\% of latency at 32$\times$32 and 1.8\% at
+        64$\times$64, with AXI data movement taking the rest.
+  \item A fixed-point multi-head attention core whose softmax uses a
+        range-reduction exponential and a reciprocal LUT, reaching 0.26\%
+        error with no floating-point or divider hardware.
+  \item An autoregressive attention core with an on-chip KV cache, extended
+        with INT4 activations and sliding-window attention to
+        676--1{,}444 cycles per token.
+  \item An end-to-end single-layer BPE language model on the KR260 with eight
+        BRAM-resident INT8 GEMV cores and a hardware attention core, with an
+        interactive host application that compares FPGA and CPU-only inference.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=0.22cm,
+  ms/.style={box, minimum width=1.85cm, minimum height=1.15cm, text width=1.75cm}]
+  \node[ms, fill=psc!8, draw=psc] (m1) {\textbf{Baseline GEMM}\\16$\times$16, no directives};
+  \node[ms, fill=plc!10, draw=plc, right=of m1] (m2) {\textbf{Pipelined GEMM}\\3.06 cyc/elem};
+  \node[ms, fill=plc!10, draw=plc, right=of m2] (m3) {\textbf{Tiled GEMM}\\up to 128$\times$128};
+  \node[ms, fill=aqua!12, draw=aqua!80!black, right=of m3] (m4) {\textbf{Multi-head attention}\\0.26\% error};
+  \node[ms, fill=aqua!12, draw=aqua!80!black, right=of m4] (m5) {\textbf{Streaming attention}\\$-$59\% FF};
+  \node[ms, fill=aqua!12, draw=aqua!80!black, right=of m5] (m6) {\textbf{KV-cached attention}\\4{,}736 cyc/tok};
+  \node[ms, fill=aqua!12, draw=aqua!80!black, right=of m6] (m7) {\textbf{INT4 windowed attention}\\1{,}444 cyc/tok};
+  \node[ms, fill=acc!12, draw=acc, right=of m7] (m8) {\textbf{Board\\prototype}\\PS/PL partition};
+  \foreach \a/\b in {m1/m2,m2/m3,m3/m4,m4/m5,m5/m6,m6/m7,m7/m8} \draw[arr] (\a) -- (\b);
+  \node[memb, fill=acc!18, below=0.6cm of $(m4)!0.5!(m5)$, minimum width=11.2cm] (lm)
+       {\textbf{End-to-end system}. Single-layer BPE language model with 8 BRAM-resident INT8 GEMV cores and an 8-head attention core};
+  \draw[arr] (m3.south) -- (m3.south |- lm.north);
+  \draw[arr] (m6.south) -- (m6.south |- lm.north);
+\end{tikzpicture}
+\caption{Design progression. Each step is an HLS core verified in
+C-simulation against PyTorch and synthesized for \texttt{xck26-sfvc784-2LV-c}.
+The tiled matrix-multiply and KV-cached attention designs are combined in the end-to-end system.}
+\label{fig:roadmap}
+\end{figure*}
+
+% ---------------------------------------------------------------------------
+\section{Platform and Methodology}
+
+\subsection{Target Device}
+
+The KR260 carries a Zynq UltraScale+ XCK26, which pairs a quad-core Cortex-A53
+processing system (PS) with programmable logic (PL). Besides its block RAM and
+DSP slices, the PL provides 117{,}120 LUTs and 234{,}240 flip-flops. All cores
+target a 10\,ns clock. HLS reports an estimated $F_{\max}$ of
+136.99--137.70\,MHz across every design in this paper.
+
+\subsection{Design Flow}
+
+Each kernel is written in C++ for Vitis HLS 2024.2, verified with
+a C testbench against reference outputs computed in PyTorch, then
+synthesized for latency and resource reports. Selected cores are exported as IP, assembled in a Vivado block
+design with the Zynq PS, and controlled from Python with PYNQ.
+
+\subsection{Quantization}
+
+Inputs are symmetric INT8 (INT4 in Section~\ref{sec:auto}) with INT32 or
+\texttt{ap\_fixed} accumulators. Weights are quantized per tensor as
+$s = \max|W|/127$, $W_q = \mathrm{clip}(\mathrm{round}(W/s), -128, 127)$, following
+standard integer-only inference practice~\cite{jacob2018quantization}.
+
+% ---------------------------------------------------------------------------
+\section{Matrix Multiply Kernels}
+
+\subsection{Baseline Kernel}
+
+The 16$\times$16 baseline is a plain triple loop with \texttt{m\_axi} ports
+and no optimization directives. HLS flattens the outer loops, unrolls the inner dot
+product and pipelines it at II\,=\,16, limited by port conflicts on $A$.
+It takes 4{,}116 cycles with 8 DSPs.
+
+\subsection{Pipelined Kernel}
+
+For the 32$\times$32 kernel, operands are copied into local buffers with a
+cyclic partition factor of 32. The dot product is unrolled by 32 and every loop
+is pipelined at II\,=\,1. Computation then finishes in 37 cycles on 512 DSPs
+(41\%), yet total latency is 3{,}136 cycles. Fig.~\ref{fig:mmstages} locates the
+difference in the load and store stages, each of which takes 1{,}026 or 1{,}027
+cycles.
+
+\subsection{Tiled Kernels}
+
+Larger products reuse the 32$\times$32 compute kernel over tiles. At
+64$\times$64 the design uses 550 DSPs and 6 BRAMs and takes 16{,}881 cycles,
+of which 304 are compute. At 128$\times$128 it takes 86{,}057 cycles. Measured
+per output element in Fig.~\ref{fig:mmcpe}, pipelining lowers the cost from
+16.1 cycles in the baseline to 3.06. Tiling raises it to 4.12 at 64$\times$64
+and 5.25 at 128$\times$128 as tile traffic grows.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/matmul_cpe.pdf}
+  \caption{Cycles per output element for the INT8 matrix-multiply designs.}
+  \label{fig:mmcpe}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/matmul_stages.pdf}
+  \caption{Per-stage latency of the pipelined 32$\times$32 and tiled
+  64$\times$64 kernels (64$\times$64 values summed over all tile calls).
+  The core computation is one to two orders of magnitude below each load or
+  store stage.}
+  \label{fig:mmstages}
+\end{figure}
+
+\subsection{Tile Caching and Dataflow Restructuring}
+
+We also synthesized two restructurings of the 64$\times$64 kernel (Table~\ref{tab:tiling}). Caching
+tiles in BRAM halves load cycles (16{,}568$\rightarrow$8{,}306), but the indirect
+cache indexing prevents HLS from partitioning the tile arrays. The compute kernel
+falls back to 17 DSPs and 1{,}030 cycles per tile. Wrapping the stages in
+\texttt{DATAFLOW} produces a similar collapse to 20 DSPs and a total of
+20{,}869 cycles. The uncached tiled design keeps full parallelism and is the
+one carried forward.
+
+\begin{table}[t]
+\centering
+\caption{64$\times$64 tiled matrix-multiply variants.}
+\label{tab:tiling}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Variant & Latency & Compute/tile & DSP & BRAM \\
+\midrule
+Uncached tiled & 16{,}881 & 38 & 550 & 6 \\
+Tile cache     & 16{,}695 & 1{,}030 & 17 & 70 \\
+\texttt{DATAFLOW} & 20{,}869 & n/a & 20 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Multi-Head Attention}
+
+The attention core computes $\mathrm{softmax}(QK^\top/\sqrt{d})\,V$. Score
+computation and the weighted sum over $V$ are matrix products, and a row-wise
+softmax runs between them.
+
+\subsection{Single-Head Pipeline}
+
+For a 16$\times$32 problem the score, softmax and weighted-sum stages take
+8{,}207, 1{,}793 and 8{,}211 cycles (Fig.~\ref{fig:attnstages}). Replacing the
+softmax's 51-cycle divider with a 256-entry reciprocal LUT cuts the softmax to
+1{,}073 cycles, 40\% faster, at the cost of one BRAM. Doubling the sequence
+length to 32 multiplies total latency by 3.96, from 17{,}496 to 69{,}256 cycles,
+with 13 BRAMs and 15 DSPs.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/attention_stages.pdf}
+  \caption{Single-head attention latency by stage, with the Taylor softmax
+  (divider) and with the reciprocal-LUT softmax. Labels above the bars give the
+  softmax cycles.}
+  \label{fig:attnstages}
+\end{figure}
+
+\subsection{Multi-Head Numerics}
+
+The 4-head, 32$\times$32 core in Fig.~\ref{fig:attncore} splits $Q$, $K$ and
+$V$ into per-head slices and runs the attention pipeline on each slice before
+reassembling the output. Two numerical problems had to be solved to make it
+match PyTorch, and Fig.~\ref{fig:debug} tracks the error through both. INT8
+dot products reach $8\cdot 64^2 = 32{,}768$, which overflows a 24-bit
+fixed-point type with 12 integer bits (range $\pm$2{,}048). Widening to
+\texttt{ap\_fixed<32,18>} accumulators and \texttt{ap\_fixed<28,16>} scores
+removed most mismatches. The remaining error came from the exponential. After
+max subtraction, shifted scores reach $-9{,}000$, where a
+second-order Taylor series diverges (e.g.\ $T_2(-5) = 8.5$ against
+$e^{-5}\approx 0.007$). We replace it with a range-reduction exponential:
+\begin{equation}
+  e^{x} = \mathrm{LUT}_{\mathrm{int}}[n]\cdot T_3(-f), \qquad -x = n + f,\; f\in[0,1),
+\end{equation}
+where an 11-entry table covers the integer part and a third-order Taylor
+polynomial covers the fraction. The final core matches PyTorch on all 1{,}024
+outputs with 0.26\% maximum error in 83{,}883 cycles, using 16 BRAMs and 21 DSPs.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.32cm and 0.3cm]
+  \node[memb, text width=1.35cm] (q) {$Q_t$ (head $h$)};
+  \node[memb, text width=1.35cm, below=0.25cm of q] (kc) {K cache\\(BRAM)};
+  \node[memb, text width=1.35cm, below=0.25cm of kc] (vc) {V cache\\(BRAM)};
+  \node[plbox, text width=1.35cm, right=0.35cm of kc] (sc) {Scores\\$q\cdot k_j/\sqrt d$};
+  \node[plbox, text width=1.35cm, right=of sc] (mx) {Row max\\subtract};
+  \node[plbox, text width=2.7cm, above=0.5cm of mx] (ex) {$e^{x} = \mathrm{LUT}[n]\cdot T_3(-f)$};
+  \node[plbox, text width=1.35cm, right=of mx] (rc) {$\Sigma$, then\\recip.\ LUT};
+  \node[plbox, text width=1.35cm, below=0.5cm of rc] (av) {$\sum_j p_j v_j$};
+  \node[memb, text width=0.75cm, right=0.25cm of av] (out) {Out$_h$};
+  \draw[arr] (q) -| (sc);
+  \draw[arr] (kc) -- (sc);
+  \draw[arr] (sc) -- (mx);
+  \draw[arr] (mx) -- (ex);
+  \draw[arr] (ex) -| (rc);
+  \draw[arr] (rc) -- (av);
+  \draw[arr] (vc) -- (av.west |- vc) ;
+  \draw[arr] (av) -- (out);
+  \node[lbl, above=0pt of ex] {11-entry integer-exp LUT};
+\end{tikzpicture}
+\caption{Per-head attention datapath. The softmax uses no floating-point
+units or dividers. It combines a range-reduction exponential with
+reciprocal-LUT normalization. In the autoregressive designs the K/V caches hold previous
+tokens and the loop runs over the cached (or windowed) entries.}
+\label{fig:attncore}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/softmax_debug.pdf}
+  \caption{Multi-head attention accuracy against PyTorch through the two
+  numerical fixes (log scale).}
+  \label{fig:debug}
+\end{figure}
+
+\subsection{Streaming Interfaces}
+
+Replacing the \texttt{m\_axi} ports with \texttt{hls::stream} and wrapping the
+I/O and compute stages in \texttt{DATAFLOW} keeps the initiation interval at 83{,}809 cycles while
+cutting flip-flops by 59\% and LUTs by 49\% (Table~\ref{tab:attnres}).
+
+% ---------------------------------------------------------------------------
+\section{Autoregressive Attention}\label{sec:auto}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/per_token.pdf}
+  \caption{Attention cycles to produce token $t\!=\!31$ when the batch design
+  recomputes the full context, compared with the INT8 KV-cached and INT4
+  sliding-window designs. Log scale.}
+  \label{fig:pertoken}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=0.25cm and 0.35cm]
+  % PS
+  \node[psbox, text width=2.6cm] (tok) {BPE tokenizer};
+  \node[psbox, text width=2.6cm, below=of tok] (emb) {Embedding lookup\\(1024$\times$256)};
+  \node[psbox, text width=2.6cm, below=of emb] (res) {Residual adds,\\ReLU, partial sums};
+  \node[psbox, text width=2.6cm, below=of res] (lmh) {LM head + top-$k$\\sampling};
+  \node[psbox, text width=2.6cm, below=of lmh] (drv) {Host runtime\\(Python, PYNQ)};
+  \begin{scope}[on background layer]
+    \node[draw=psc, fill=psc!4, rounded corners, inner sep=6pt, fit=(tok)(drv),
+          label={[font=\footnotesize\bfseries, text=psc]above:Processing System (Cortex-A53)}] (ps) {};
+  \end{scope}
+
+  % interconnect
+  \node[box, fill=white, draw=black!60, right=1.3cm of emb, text width=1.6cm, minimum height=1.0cm] (ic) {AXI\\interconnect\\(AXI-Lite)};
+  \node[box, fill=white, draw=black!60, right=1.3cm of lmh, text width=1.6cm, minimum height=1.0cm] (sc) {SmartConnect\\22$\to$1\\(HP0)};
+  \node[memb, below=0.55cm of sc, text width=1.6cm] (ddr) {DDR4\\(activations,\\KV cache)};
+  \draw[arr] (ps.east |- ic) -- node[lbl, above]{control} (ic);
+  \draw[arr, <->] (ps.east |- sc) -- node[lbl, above]{data} (sc);
+  \draw[arr, <->] (sc) -- (ddr);
+
+  % PL
+  \node[plbox, right=1.1cm of ic.north east, anchor=north west, text width=1.75cm] (wq) {GEMV $W_Q$};
+  \node[plbox, right=0.15cm of wq, text width=1.75cm] (wk) {GEMV $W_K$};
+  \node[plbox, right=0.15cm of wk, text width=1.75cm] (wv) {GEMV $W_V$};
+  \node[plbox, right=0.15cm of wv, text width=1.75cm] (wo) {GEMV $W_O$};
+  \node[plbox, below=0.18cm of wq, text width=1.75cm] (w1l) {GEMV $W_1^{lo}$};
+  \node[plbox, right=0.15cm of w1l, text width=1.75cm] (w1h) {GEMV $W_1^{hi}$};
+  \node[plbox, right=0.15cm of w1h, text width=1.75cm] (w2l) {GEMV $W_2^{lo}$};
+  \node[plbox, right=0.15cm of w2l, text width=1.75cm] (w2h) {GEMV $W_2^{hi}$};
+  \node[font=\tiny, text=plc!80!black, below=0.05cm of $(w1h.south)!0.5!(w2l.south)$] (bnote)
+       {Each holds a 256$\times$256 INT8 tile in BRAM (64 KB), loaded once and reused every token, 8 MAC/cycle};
+  \node[plbox, below=0.45cm of bnote, text width=7.6cm, minimum height=0.85cm] (att)
+       {\textbf{Attention core}\\8 heads $\times$ 32 dims, 64-token circular KV cache,
+        range-reduction exp + reciprocal-LUT softmax, \texttt{ap\_fixed<16,8>} out};
+  \begin{scope}[on background layer]
+    \node[draw=plc, fill=plc!4, rounded corners, inner sep=6pt, fit=(wq)(wo)(w2h)(att),
+          label={[font=\footnotesize\bfseries, text=plc]above:Programmable Logic (XCK26), 100 MHz}] (pl) {};
+  \end{scope}
+  \draw[arr] (ic) -- (ic -| pl.west);
+  \draw[arr, <->] (sc) -- (sc -| pl.west);
+\end{tikzpicture}
+\caption{The end-to-end system on the KR260. Nine HLS cores sit behind an
+AXI-Lite interconnect for control. Their 22 memory ports are merged by a
+SmartConnect into the PS high-performance port. Weights are loaded into BRAM
+once, after which each token moves only 256-byte activation vectors.}
+\label{fig:system}
+\end{figure*}
+
+
+\subsection{KV Cache}
+
+For generation, the KV-cached design takes one token's $Q$, $K$ and
+$V$ per call, appends $K$ and $V$ to an on-chip BRAM cache, and applies a
+causal mask so token $t$ attends to positions $0..t$. Latency grows from
+1{,}920 cycles at $t\!=\!0$ to 4{,}736 cycles at $t\!=\!31$, with no mismatches
+and 0.05\% maximum error. Recomputing the full 32-token context with the batch
+design costs 83{,}883 cycles, so caching is 17.7$\times$ cheaper per generated
+token (Fig.~\ref{fig:pertoken}).
+
+\subsection{INT4 Sliding-Window Attention}
+
+The next design clamps $Q$, $K$ and $V$ to
+signed 4-bit values and restricts attention to the last $W\!=\!8$
+tokens~\cite{beltagy2020longformer}. The worst-case dot product shrinks from
+32{,}768 to 512, so the accumulator narrows to \texttt{ap\_fixed<20,12>}.
+The windowed softmax uses a 200-entry reciprocal LUT matched to
+the $[0.04, 8]$ sum range. Latency becomes 676 cycles at $t\!=\!0$ and is
+bounded at 1{,}444 cycles once the window fills ($t\geq 7$), so cost per token
+no longer grows with context. DSPs drop from 23 to 13. Absolute error stays
+below 0.23. The maximum relative error is 13.12\%, and it occurs on near-zero
+outputs.
+
+
+
+\begin{table}[t]
+\centering
+\caption{Synthesis results for the attention cores (4 heads).}
+\label{tab:attnres}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Core & Cycles & BRAM & DSP & LUT & FF \\
+\midrule
+Batch, memory-mapped & 83{,}883 & 16 & 21 & 8{,}892 & 7{,}195 \\
+Streaming, dataflow & 83{,}809$^\dagger$ & 14 & 23 & 4{,}520 & 2{,}934 \\
+KV cache, INT8 & 1{,}920--4{,}736 & 15 & 23 & 11{,}762 & 11{,}540 \\
+Windowed, INT4, $W\!=\!8$ & 676--1{,}444 & 14 & 13 & 10{,}206 & 7{,}609 \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^\dagger$Initiation interval. The two cached designs report per-token latency.}
+\end{tabular}
+\end{table}
+
+\subsection{Attention-Only Board Prototype}
+
+The INT4 windowed core is exported as IP and
+placed in a Vivado block design with the Zynq PS, connected through AXI-Lite for control
+and six \texttt{m\_axi} channels to DDR. The host runs a 64-symbol
+character-level language model with 12{,}288 INT4 parameters. Embedding, QKV
+projection, FFN and sampling run in NumPy on the A53, while attention runs in
+the PL.
+At 137\,MHz the worst-case 1{,}444 cycles corresponds to 10.5\,\textmu s of
+attention per token. Including the PS stages, end-to-end latency is estimated
+at 40--60\,\textmu s per token.
+
+% ---------------------------------------------------------------------------
+\section{End-to-End BPE Language Model}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/mac_breakdown.pdf}
+  \caption{Per-token multiply-accumulates in the end-to-end model, colored by
+  where they run.}
+  \label{fig:macs}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.2cm,
+  st/.style={box, text width=4.6cm, minimum height=0.48cm}]
+  \node[psbox, st] (a) {token $\rightarrow$ embedding $x$ \hfill PS};
+  \node[plbox, st, below=of a] (b) {$Q,K,V = x\,W_{q,k,v}$ \hfill 3 GEMV cores};
+  \node[plbox, st, below=of b] (c) {KV-cache update + 8-head attention \hfill PL};
+  \node[psbox, st, below=of c] (d) {$x \leftarrow x + \mathrm{attn}$ \hfill PS};
+  \node[plbox, st, below=of d] (e) {$x \leftarrow x + x\,W_o$ \hfill GEMV core};
+  \node[plbox, st, below=of e] (f) {$h = \mathrm{ReLU}([xW_1^{lo};\,xW_1^{hi}])$ \hfill 2 cores};
+  \node[plbox, st, below=of f] (g) {$x \leftarrow x + h^{lo}W_2^{lo} + h^{hi}W_2^{hi}$ \hfill 2 cores};
+  \node[psbox, st, below=of g] (h) {logits $= x\,W_{\mathrm{head}}^\top$, top-$k$ sample \hfill PS};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h} \draw[arr] (\u) -- (\v);
+  \draw[arr] (h.east) -- ++(0.35,0) |- node[lbl, pos=0.25, rotate=90, above]{next token} (a.east);
+\end{tikzpicture}
+\caption{Per-token execution of one transformer layer. Blue steps run in the PL
+and gray steps on the ARM cores.}
+\label{fig:dataflow}
+\end{figure}
+
+
+\begin{table}[t]
+\centering
+\caption{End-to-end model configuration.}
+\label{tab:model}
+\small
+\begin{tabular}{ll}
+\toprule
+Embedding / hidden dim. & 256 \\
+Heads $\times$ head dim. & 8 $\times$ 32 \\
+FFN inner dim. & 512 \\
+Layers & 1 (decoder-only) \\
+Context window / KV cache & 64 tokens \\
+Vocabulary & 1{,}024 SentencePiece BPE~\cite{kudo2018sentencepiece} \\
+Training data & WikiText~\cite{merity2016pointer} \\
+Weights & INT8, symmetric per-tensor \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The end-to-end system scales these components to a complete
+language model (Table~\ref{tab:model}). The model is trained in PyTorch,
+quantized to INT8, and served on the KR260 one token at a time.
+
+\subsection{Compute Distribution}
+
+Per token, the weight projections (QKV, output and FFN) perform 524{,}288
+multiply-accumulates and windowed attention performs 32{,}768
+(Fig.~\ref{fig:macs}). Attention is therefore 4.0\% of the 819{,}200 MACs per
+token, so by Amdahl's law~\cite{amdahl1967validity} offloading attention alone
+can speed up the model by at most 1.04$\times$. The design moves all eight
+projection matrices into the PL.
+
+
+
+\subsection{BRAM-Resident GEMV Cores}
+
+Each GEMV core owns
+one 256$\times$256 INT8 weight tile in BRAM (64\,KB), cyclically partitioned
+by 8 for 8 MACs per cycle. A \texttt{mode} register selects LOAD, a one-time
+burst copy of the tile from DDR at start-up, or COMPUTE, which streams in a
+256-byte input vector and writes a 256-byte output. $W_1$ (512$\times$256)
+is split by rows across two cores, and $W_2$ (256$\times$512) by columns,
+with the PS adding the two partial results. Eight instances (Q, K, V, O,
+W1$_{lo}$, W1$_{hi}$, W2$_{lo}$, W2$_{hi}$) hold 512\,KB of weights in BRAM.
+Fetching the weights from DDR on every call would move 512\,KB per token. With
+the weights resident, each token moves 4\,KB.
+
+\subsection{Attention Core}
+
+The attention core extends the KV-cached design to 8
+heads of dimension 32 with a 64-entry circular KV cache in DDR. It uses the
+same range-reduction exponential and reciprocal-LUT softmax, has six independent
+\texttt{m\_axi} bundles, and outputs \texttt{ap\_fixed<16,8>}.
+
+
+
+
+
+\subsection{System Integration}
+
+In the block design of Fig.~\ref{fig:system}, nine HLS cores share one control
+interconnect and one memory port. Fig.~\ref{fig:dataflow} gives the order in
+which they run for each token. The PS handles tokenization,
+the embedding lookup, residual additions and the 1{,}024-way LM head. Each
+GEMV call quantizes its input to the full INT8 range with a fresh per-token
+scale. The host recovers floating point as $y = y_q\, s_x\, s_w \cdot 10$,
+which cancels the $0.1$ output scale applied inside the core to keep the INT32
+accumulator in range. The host application generates text from a prompt and
+can run FPGA-accelerated and CPU-only inference side by side, reporting
+per-component latency.
+
+% ---------------------------------------------------------------------------
+\section{Related Work}
+
+FPGA transformer accelerators such as FTRANS~\cite{li2020ftrans} compress model
+weights to fit on chip, and A$^3$~\cite{ham2020a3} approximates attention to
+reduce its cost. Integer-only inference~\cite{jacob2018quantization} and KV
+caching for autoregressive decoding~\cite{pope2023efficiently} are standard
+practice in deployed models, and sliding-window attention bounds the cost of
+long contexts~\cite{beltagy2020longformer}. This work applies these ideas
+step by step in HLS on a low-cost edge board and reports the synthesis
+consequences of each step.
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+
+We built transformer inference on the KR260 from the ground up in HLS. On the
+matrix-multiply side, a pipelined, partitioned kernel computes a 32$\times$32
+product in 37 cycles. On the attention side, multi-head attention with a
+fixed-point softmax reaches 0.26\% error, and an INT4 sliding-window KV-cache
+core produces each token in at most 1{,}444 cycles with 13 DSPs. Together these
+support a working single-layer BPE language model with BRAM-resident weights.
+The HLS sources, testbenches, reference data and build scripts accompany
+this paper.
+
+% ---------------------------------------------------------------------------
+\small
+\begin{thebibliography}{10}
+
+\bibitem{vaswani2017attention}
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N. Gomez,
+  {\L}.~Kaiser, and I.~Polosukhin, ``Attention is all you need,'' in
+  \emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem{ug1399}
+AMD, ``Vitis High-Level Synthesis User Guide (UG1399),'' 2024.
+
+\bibitem{jacob2018quantization}
+B.~Jacob, S.~Kligys, B.~Chen, M.~Zhu, M.~Tang, A.~Howard, H.~Adam, and
+  D.~Kalenichenko, ``Quantization and training of neural networks for
+  efficient integer-arithmetic-only inference,'' in \emph{Proc. CVPR}, 2018.
+
+\bibitem{beltagy2020longformer}
+I.~Beltagy, M.~E. Peters, and A.~Cohan, ``Longformer: The long-document
+  transformer,'' \emph{arXiv:2004.05150}, 2020.
+
+\bibitem{kudo2018sentencepiece}
+T.~Kudo and J.~Richardson, ``SentencePiece: A simple and language independent
+  subword tokenizer and detokenizer for neural text processing,'' in
+  \emph{Proc. EMNLP: System Demonstrations}, 2018.
+
+\bibitem{merity2016pointer}
+S.~Merity, C.~Xiong, J.~Bradbury, and R.~Socher, ``Pointer sentinel mixture
+  models,'' \emph{arXiv:1609.07843}, 2016.
+
+\bibitem{amdahl1967validity}
+G.~M. Amdahl, ``Validity of the single processor approach to achieving large
+  scale computing capabilities,'' in \emph{Proc. AFIPS Spring Joint Computer
+  Conference}, 1967.
+
+\bibitem{li2020ftrans}
+B.~Li, S.~Pandey, H.~Fang, Y.~Lyv, J.~Li, J.~Chen, M.~Xie, L.~Wan, H.~Liu,
+  and C.~Ding, ``FTRANS: Energy-efficient acceleration of transformers using
+  FPGA,'' in \emph{Proc. ISLPED}, 2020.
+
+\bibitem{ham2020a3}
+T.~J. Ham, S.~J. Jung, S.~Kim, Y.~H. Oh, Y.~Park, Y.~Song, J.-H. Park,
+  S.~Lee, K.~Park, J.~W. Lee, and D.-K. Jeong, ``A$^3$: Accelerating attention
+  mechanisms in neural networks with approximation,'' in \emph{Proc. HPCA},
+  2020.
+
+\bibitem{pope2023efficiently}
+R.~Pope, S.~Douglas, A.~Chowdhery, J.~Devlin, J.~Bradbury, J.~Heek, K.~Xiao,
+  S.~Agrawal, and J.~Dean, ``Efficiently scaling transformer inference,'' in
+  \emph{Proc. MLSys}, 2023.
+
+\end{thebibliography}
+
+\end{document}
